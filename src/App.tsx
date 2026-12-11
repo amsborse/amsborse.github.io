@@ -7,6 +7,7 @@ import Home from "@/pages/Home";
 const About = lazy(() => import("@/pages/About"));
 const Experience = lazy(() => import("@/pages/Experience"));
 const Projects = lazy(() => import("@/pages/Projects"));
+const Sessions = lazy(() => import("@/pages/Sessions"));
 const Writing = lazy(() => import("@/pages/Writing"));
 const Article = lazy(() => import("@/pages/Article"));
 const Resume = lazy(() => import("@/pages/Resume"));
@@ -80,6 +81,7 @@ export default function App() {
           <Route path="about" element={<About />} />
           <Route path="experience" element={<Experience />} />
           <Route path="projects" element={<Projects />} />
+          <Route path="sessions" element={<Sessions />} />
           <Route path="resume" element={<Resume />} />
           <Route path="learning" element={<Learning />} />
           <Route path="learning/coding-patterns" element={<CodingPatterns />} />

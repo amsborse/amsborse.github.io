@@ -191,6 +191,12 @@
       "file": "src/pages/Projects.tsx"
     },
     {
+      "id": "route:/sessions",
+      "type": "route",
+      "path": "/sessions",
+      "file": "src/pages/Sessions.tsx"
+    },
+    {
       "id": "route:/arsenal/writing",
       "type": "route",
       "path": "/arsenal/writing",
@@ -556,6 +562,8 @@
     { "from": "route:/about", "to": "component:page-stage", "rel": "uses" },
     { "from": "route:/experience", "to": "component:page-stage", "rel": "uses" },
     { "from": "route:/projects", "to": "component:page-stage", "rel": "uses" },
+    { "from": "route:/sessions", "to": "component:seo", "rel": "uses" },
+    { "from": "route:/sessions", "to": "domain:portfolio", "rel": "part_of" },
     { "from": "route:/arsenal/writing", "to": "component:page-stage", "rel": "uses" }
   ]
 }
