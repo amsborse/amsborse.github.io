@@ -376,7 +376,7 @@ export default function SessionsPage() {
               <div className="mt-7 flex flex-wrap gap-3">
                 <a
                   href="#sessions-grid"
-                  className="inline-flex min-h-[44px] items-center rounded-lg bg-[var(--color-accent)] px-5 py-2.5 text-sm font-semibold text-white"
+                  className="inline-flex min-h-[44px] items-center rounded-lg bg-[var(--color-accent)] px-5 py-2.5 text-sm font-semibold text-[var(--color-on-accent)]"
                 >
                   Book a 1:1 Session
                 </a>

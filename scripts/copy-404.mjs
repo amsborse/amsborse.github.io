@@ -18,7 +18,7 @@ if (fs.existsSync(indexHtml)) {
   const ogTitle = "1:1 Sessions | AI Agent Systems, Engineering & Clarity";
   const ogDesc =
     "Book free 1:1 sessions with Akshay Borse (Senior AI Engineer at Microsoft, ex-Amazon) on multi-agent AI architecture, senior engineering interviews, or career clarity.";
-  const ogUrl = "https://amsborse.com/sessions";
+  const ogUrl = "https://amsborse.com/sessions/";
   const ogImg = "https://amsborse.com/sessions-assets/hero-prism.jpg";
 
   const sessionsHtml = rawHtml
@@ -29,7 +29,7 @@ if (fs.existsSync(indexHtml)) {
     )
     .replace(
       /<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/i,
-      `<meta property="og:title" content="${ogTitle}" />\n    <meta property="og:description" content="${ogDesc}" />\n    <meta property="og:url" content="${ogUrl}" />\n    <meta property="og:image" content="${ogImg}" />`
+      `<meta property="og:title" content="${ogTitle}" />\n    <meta property="og:description" content="${ogDesc}" />\n    <meta property="og:url" content="${ogUrl}" />\n    <meta property="og:image" content="${ogImg}" />\n    <meta property="og:image:type" content="image/jpeg" />\n    <meta property="og:image:width" content="1344" />\n    <meta property="og:image:height" content="756" />`
     )
     .replace(
       /<meta\s+name="twitter:card"\s+content="[^"]*"\s*\/?>/i,

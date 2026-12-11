@@ -42,7 +42,7 @@ export function Navbar() {
     <header className={`site-header pointer-events-none${isHome ? " site-header--home" : ""}`}>
       <div
         className={`site-header__bar pointer-events-auto mx-auto flex items-center md:grid justify-between gap-4 py-4 ${
-          isHome ? "site-header__bar--hero" : "max-w-6xl px-4 sm:px-6 lg:px-10"
+          isHome ? "site-header__bar--hero" : "max-w-[94rem] px-4 sm:px-6 xl:px-8"
         }`}
       >
         <NavLink
@@ -66,7 +66,7 @@ export function Navbar() {
               <a
                 key={to}
                 href={to}
-                className={`${linkClass(false)} px-2.5 lg:px-3 focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded`}
+                className={`${linkClass(false)} px-2 lg:px-2 focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded`}
               >
                 {label}
               </a>
@@ -75,7 +75,7 @@ export function Navbar() {
                 key={to}
                 to={to}
                 className={({ isActive }) =>
-                  `${linkClass(isActive)} px-2.5 lg:px-3 focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded`
+                  `${linkClass(isActive)} px-2 lg:px-2 focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded`
                 }
                 end={to === "/"}
               >
@@ -86,7 +86,7 @@ export function Navbar() {
         </nav>
 
         <div className="site-header__tools hidden items-center gap-1 md:flex">
-          <ul className="site-socials hidden items-center xl:flex" aria-label="Profiles">
+          <ul className="site-socials hidden items-center min-[1360px]:flex" aria-label="Profiles">
             {SOCIAL_ICONS.map(({ label, href, path }) => (
               <li key={label}>
                 <a

@@ -245,7 +245,7 @@
 
   /* Matches .hero-section's horizontal padding in hero.css at every breakpoint. */
   .site-header__bar--hero {
-    padding-inline: max(5vw, calc((100vw - 1500px) / 2));
+    padding-inline: max(2rem, calc((100vw - 1500px) / 2));
   }
 
   @media (max-width: 600px) {
@@ -316,16 +316,16 @@
 
   .site-socials {
     gap: 0.15rem;
-    margin: 0 0.4rem 0 0;
-    padding: 0 0.6rem 0 0;
+    margin: 0 0.25rem 0 0;
+    padding: 0 0.45rem 0 0;
     border-right: 1px solid var(--color-border);
     list-style: none;
   }
 
   .site-social {
     display: inline-flex;
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 1.95rem;
+    height: 1.95rem;
     align-items: center;
     justify-content: center;
     color: color-mix(in srgb, var(--color-ink) 82%, transparent);

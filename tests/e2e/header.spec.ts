@@ -39,4 +39,18 @@ test.describe("site header", () => {
       expect(overflow).toBeLessThanOrEqual(0);
     });
   }
+
+  for (const route of ["/", "/sessions"]) {
+    for (const width of [1280, 1440, 1672]) {
+      test(`nav does not overlap right-hand tools on ${route} at ${width}px`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(route);
+        const navBox = await page.locator("header nav").first().boundingBox();
+        const toolsBox = await page.locator(".site-header__tools").first().boundingBox();
+        expect(navBox).not.toBeNull();
+        expect(toolsBox).not.toBeNull();
+        expect(navBox!.x + navBox!.width).toBeLessThan(toolsBox!.x - 4);
+      });
+    }
+  }
 });
