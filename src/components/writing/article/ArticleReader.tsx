@@ -4,6 +4,7 @@ import { Seo } from "@/components/Seo";
 import { site } from "@/data";
 import { toSummary, type ArticleSummary } from "@/utils/loadArticles";
 import type { ParsedPost } from "@/utils/markdown";
+import { buildArticleJsonLd, type SeoAlternate } from "@/utils/seo";
 import { categoriesFor, relatedArticles } from "@/utils/writingCatalog";
 import { formatArticleDate } from "../formatArticleDate";
 import { ArticleAtmosphere } from "./ArticleAtmosphere";
@@ -37,13 +38,58 @@ export function ArticleReader({
   const index = summaries.findIndex((item) => item.slug === post.slug);
   const next = index >= 0 ? summaries[index + 1] : undefined;
   const subtitle = post.subtitle || post.description;
+  const description = post.description || subtitle;
+  const base = original ?? post;
+  const alternates: SeoAlternate[] =
+    original || translations.length
+      ? [
+          { hrefLang: base.lang ?? "en", path: `/arsenal/writing/${base.slug}` },
+          { hrefLang: "x-default", path: `/arsenal/writing/${base.slug}` },
+          ...(original
+            ? [
+                post,
+                ...summaries.filter(
+                  (s) => s.translationOf === original.slug && s.slug !== post.slug
+                ),
+              ]
+            : translations
+          )
+            .filter((v) => v.lang)
+            .map((v) => ({ hrefLang: v.lang!, path: `/arsenal/writing/${v.slug}` })),
+        ]
+      : [];
+  const jsonLd = buildArticleJsonLd({
+    siteUrl: site.url,
+    siteName: site.name,
+    authorSameAs: Object.values(site.social),
+    slug: post.slug,
+    title: post.title,
+    description,
+    datePublished: post.date,
+    readingMinutes: post.readingMinutes,
+    lang: post.lang,
+    image: post.cover,
+    tags: post.tags,
+    section: categoriesFor(post)[0]?.label,
+    mediumUrl: post.mediumUrl,
+    translationOf: original,
+    translations,
+  });
 
   return (
     <>
       <Seo
         title={post.title}
-        description={post.description}
+        description={description}
         path={`/arsenal/writing/${post.slug}`}
+        image={post.cover}
+        type="article"
+        twitterCard={post.cover ? "summary_large_image" : "summary"}
+        publishedTime={post.date}
+        author={site.name}
+        tags={post.tags}
+        alternates={alternates}
+        jsonLd={jsonLd}
       />
       <ArticleReadingProgress />
       <ArticleTimeLeft key={post.slug} readingMinutes={post.readingMinutes} />

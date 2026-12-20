@@ -1,46 +1,343 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>https://amsborse.github.io/</loc></url>
-
   <url><loc>https://amsborse.github.io/about</loc></url>
-
   <url><loc>https://amsborse.github.io/experience</loc></url>
-
   <url><loc>https://amsborse.github.io/projects</loc></url>
-
-  <url><loc>https://amsborse.com/sessions</loc></url>
-
+  <url><loc>https://amsborse.github.io/sessions</loc></url>
   <url><loc>https://amsborse.github.io/resume</loc></url>
-
   <url><loc>https://amsborse.github.io/learning</loc></url>
-
   <url><loc>https://amsborse.github.io/learning/coding-patterns</loc></url>
-
   <url><loc>https://amsborse.github.io/learning/coding-patterns/sliding-window</loc></url>
-
-  <url><loc>https://amsborse.github.io/learning/algorithm</loc></url>
-
   <url><loc>https://amsborse.github.io/learning/system-design-concepts</loc></url>
-
-  <url><loc>https://amsborse.github.io/arsenal</loc></url>
-
+  <url><loc>https://amsborse.github.io/learning/system-design-concepts/consistency</loc></url>
+  <url><loc>https://amsborse.github.io/learning/system-design-concepts/load-balancing</loc></url>
+  <url><loc>https://amsborse.github.io/learning/system-design-concepts/caching</loc></url>
+  <url><loc>https://amsborse.github.io/learning/system-design-concepts/database-sharding</loc></url>
+  <url><loc>https://amsborse.github.io/learning/system-design-concepts/cdn</loc></url>
+  <url><loc>https://amsborse.github.io/learning/algorithm</loc></url>
+  <url><loc>https://amsborse.github.io/learning/algorithm/search</loc></url>
+  <url><loc>https://amsborse.github.io/learning/algorithm/graph</loc></url>
+  <url><loc>https://amsborse.github.io/learning/algorithm/dp</loc></url>
+  <url><loc>https://amsborse.github.io/learning/algorithm/greedy</loc></url>
+  <url><loc>https://amsborse.github.io/learning/algorithm/trees</loc></url>
   <url><loc>https://amsborse.github.io/arsenal/writing</loc></url>
-
-  <url><loc>https://amsborse.github.io/arsenal/writing/designing-for-reliability</loc></url>
-
-  <url><loc>https://amsborse.github.io/arsenal/writing/notes-on-api-design</loc></url>
-
-  <url><loc>https://amsborse.github.io/arsenal/writing/observability-without-overload</loc></url>
-
-  <url><loc>https://amsborse.github.io/arsenal/writing/tradeoffs-in-distributed-systems</loc></url>
-
-  <url><loc>https://amsborse.github.io/arsenal/writing/writing-as-engineering</loc></url>
-
   <url><loc>https://amsborse.github.io/arsenal/future-projects</loc></url>
-
   <url><loc>https://amsborse.github.io/arsenal/algorithm</loc></url>
-
+  <url><loc>https://amsborse.github.io/arsenal/celestial-grid</loc></url>
+  <url><loc>https://amsborse.github.io/arsenal/particle-core</loc></url>
+  <url><loc>https://amsborse.github.io/arsenal/anomaly-matrix</loc></url>
+  <url><loc>https://amsborse.github.io/arsenal/gravity-well</loc></url>
+  <url><loc>https://amsborse.github.io/arsenal/quantum-mesh</loc></url>
+  <url><loc>https://amsborse.github.io/experiments</loc></url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/designing-for-reliability</loc>
+    <lastmod>2025-11-12</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/notes-on-api-design</loc>
+    <lastmod>2025-10-02</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/observability-without-overload</loc>
+    <lastmod>2025-08-20</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/tradeoffs-in-distributed-systems</loc>
+    <lastmod>2025-06-14</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/writing-as-engineering</loc>
+    <lastmod>2025-04-30</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/10-hidden-roots-of-negativity-and-how-to-uproot-them</loc>
+    <lastmod>2025-10-05</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/21-questions-that-can-change-how-you-see-life-if-you-sit-with-them-long-enough</loc>
+    <lastmod>2025-10-14</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/a-deep-dive-into-the-quiet-unhappiness-most-people-carry</loc>
+    <lastmod>2025-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/a-note-to-myself-clarity</loc>
+    <lastmod>2025-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/acceptance-the-first-operation-in-human-decision-systems</loc>
+    <lastmod>2025-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/alchemy-of-the-mind-0-the-art-of-thought-transformation</loc>
+    <lastmod>2025-02-14</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/alchemy-of-the-mind-1-the-i-know-trap-aka-confirmation-bias</loc>
+    <lastmod>2025-02-14</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/alchemy-of-the-mind-2-escaping-the-sunk-cost-fallacy</loc>
+    <lastmod>2025-03-14</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/alchemy-of-the-mind-3-the-psychology-of-dressing-for-success</loc>
+    <lastmod>2025-03-21</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/alchemy-of-the-mind-4-the-evolution-of-self-discipline</loc>
+    <lastmod>2025-07-11</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/beyond-fate-understanding-karma-as-possibility</loc>
+    <lastmod>2025-08-22</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/direction-feels-far-fetched-when-energy-is-spent-maintaining-life-instead-of-compounding-direction</loc>
+    <lastmod>2025-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/from-noise-to-knowing-the-science-of-right-action</loc>
+    <lastmod>2025-10-19</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/how-one-question-changed-how-i-move-through-life</loc>
+    <lastmod>2025-08-06</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/how-to-grow-smarter-when-intelligence-is-everywhere</loc>
+    <lastmod>2025-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/how-to-improve-your-quality-of-life-without-spending-a-dollar</loc>
+    <lastmod>2026-02-02</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/how-to-teach-your-house-to-love-you-back</loc>
+    <lastmod>2025-07-23</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/i-dont-have-time</loc>
+    <lastmod>2025-01-12</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/inference-vs-belief-the-fine-line-between-knowing-and-assuming</loc>
+    <lastmod>2025-01-25</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/life-01-difficult-situations-arent-a-test-from-god-theyre-a-mirror-of-your-dreams</loc>
+    <lastmod>2025-07-04</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/life-isnt-hard-weakness-makes-it-feel-hard</loc>
+    <lastmod>2026-01-20</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/motivation-works-in-bursts-life-doesnt</loc>
+    <lastmod>2026-02-02</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/no-one-is-coming-to-save-you</loc>
+    <lastmod>2025-01-04</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/self-image-the-silent-puppet-master-that-runs-your-life</loc>
+    <lastmod>2025-08-11</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/self-respect-knowing-when-to-step-away-from-a-conversation</loc>
+    <lastmod>2026-01-24</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/seven-and-a-half-lessons-about-the-brain-not-just-a-summary-but-a-wake-up-call</loc>
+    <lastmod>2025-07-28</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/should-you-have-a-purpose-or-a-goal-in-life</loc>
+    <lastmod>2025-08-04</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/stoicism-the-emperors-mirror-meditation-by-marcus-aurelius</loc>
+    <lastmod>2025-08-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://amsborse.github.io/arsenal/writing/stoicism-the-emperors-mirror-meditation-by-marcus-aurelius" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://amsborse.github.io/arsenal/writing/stoicism-the-emperors-mirror-meditation-by-marcus-aurelius-marathi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amsborse.github.io/arsenal/writing/stoicism-the-emperors-mirror-meditation-by-marcus-aurelius" />
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/stoicism-the-emperors-mirror-meditation-by-marcus-aurelius-marathi</loc>
+    <lastmod>2025-07-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://amsborse.github.io/arsenal/writing/stoicism-the-emperors-mirror-meditation-by-marcus-aurelius" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://amsborse.github.io/arsenal/writing/stoicism-the-emperors-mirror-meditation-by-marcus-aurelius-marathi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amsborse.github.io/arsenal/writing/stoicism-the-emperors-mirror-meditation-by-marcus-aurelius" />
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/stress-is-just-your-mind-playing-horror-films-without-your-permission</loc>
+    <lastmod>2025-07-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://amsborse.github.io/arsenal/writing/stress-is-just-your-mind-playing-horror-films-without-your-permission" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://amsborse.github.io/arsenal/writing/stress-is-just-your-mind-playing-horror-films-without-your-permission-marathi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amsborse.github.io/arsenal/writing/stress-is-just-your-mind-playing-horror-films-without-your-permission" />
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/stress-is-just-your-mind-playing-horror-films-without-your-permission-marathi</loc>
+    <lastmod>2025-07-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://amsborse.github.io/arsenal/writing/stress-is-just-your-mind-playing-horror-films-without-your-permission" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://amsborse.github.io/arsenal/writing/stress-is-just-your-mind-playing-horror-films-without-your-permission-marathi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amsborse.github.io/arsenal/writing/stress-is-just-your-mind-playing-horror-films-without-your-permission" />
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/surrendering-to-the-universe-why-trusting-the-universe-is-the-ultimate-hack-for-peace</loc>
+    <lastmod>2025-01-31</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/the-age-myth-why-30-doesnt-mark-the-end-of-your-adventure</loc>
+    <lastmod>2025-03-07</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/the-art-of-interviewing-lessons-for-senior-engineers-and-for-life</loc>
+    <lastmod>2025-08-19</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/the-best-lessons-from-how-to-win-friends-and-influence-people-that-still-matter-today</loc>
+    <lastmod>2025-07-31</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/the-comfort-of-ego-when-our-identities-become-our-safety-net</loc>
+    <lastmod>2025-07-21</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/the-day-stress-stopped-making-sense</loc>
+    <lastmod>2026-01-18</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/the-game-of-thought-how-to-master-your-mind</loc>
+    <lastmod>2025-07-23</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/the-lie-we-tell-about-hard-work</loc>
+    <lastmod>2025-08-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://amsborse.github.io/arsenal/writing/the-lie-we-tell-about-hard-work" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://amsborse.github.io/arsenal/writing/the-lie-we-tell-about-hard-work-marathi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amsborse.github.io/arsenal/writing/the-lie-we-tell-about-hard-work" />
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/the-lie-we-tell-about-hard-work-marathi</loc>
+    <lastmod>2025-08-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://amsborse.github.io/arsenal/writing/the-lie-we-tell-about-hard-work" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://amsborse.github.io/arsenal/writing/the-lie-we-tell-about-hard-work-marathi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amsborse.github.io/arsenal/writing/the-lie-we-tell-about-hard-work" />
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/the-linger-of-a-responsible-soul</loc>
+    <lastmod>2025-08-13</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/the-most-dangerous-mistakes-happen-when-you-think-youre-right</loc>
+    <lastmod>2026-03-09</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/the-myth-of-losing-weight</loc>
+    <lastmod>2025-08-05</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/the-myth-of-luck</loc>
+    <lastmod>2025-10-12</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/the-power-of-meaning-why-chasing-importance-leaves-you-feeling-empty</loc>
+    <lastmod>2025-03-30</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/the-quiet-weight-you-learn-to-carry-without-realizing-it</loc>
+    <lastmod>2025-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/the-same-tool-can-build-a-rocket-or-waste-a-lifetime-the-difference-is-the-hand-that-holds-it</loc>
+    <lastmod>2025-08-12</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/the-secret-to-invisible-forces-of-life-thoughts-emotions-feelings-and-experience</loc>
+    <lastmod>2025-02-23</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/the-temple-of-unfinished-lessons</loc>
+    <lastmod>2025-07-25</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/the-ultimate-cheat-sheet-to-emotions-feelings-what-they-mean-how-to-reframe-them</loc>
+    <lastmod>2025-02-23</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/the-world-need-more-creators-not-followers-the-reason-im-writing</loc>
+    <lastmod>2025-02-04</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/the-yoga-sutras-1-1-atha-yoga-anusasanam</loc>
+    <lastmod>2025-11-01</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/the-yoga-sutras-of-patanjali-the-ancient-science-of-the-modern-mind</loc>
+    <lastmod>2025-10-11</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/thinking-about-thinking-the-inner-experiments-01</loc>
+    <lastmod>2025-11-02</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/this-one-shift-changed-how-i-see-every-problem-in-my-life</loc>
+    <lastmod>2025-08-07</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/truth-has-a-metabolism</loc>
+    <lastmod>2025-10-17</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/tulips-children-and-the-things-we-grow-without-realizing</loc>
+    <lastmod>2025-07-30</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/what-if-life-isnt-meant-to-be-managed</loc>
+    <lastmod>2025-10-30</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/what-yogis-knew-about-emotions-that-neuroscience-is-just-catching-up-to</loc>
+    <lastmod>2025-09-14</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/when-growth-makes-you-harder-to-relate-to</loc>
+    <lastmod>2026-01-22</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/when-self-improvement-stops-helping</loc>
+    <lastmod>2026-01-22</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/why-is-eye-contact-so-damn-hard</loc>
+    <lastmod>2025-08-04</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/win-your-shot-not-the-game</loc>
+    <lastmod>2025-08-08</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/yoga-isnt-about-flexibility-its-about-freedom</loc>
+    <lastmod>2025-08-31</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/you-are-what-you-consume</loc>
+    <lastmod>2025-08-04</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/your-words-gave-it-meaning-a-shogun-lesson-etched-in-silence</loc>
+    <lastmod>2025-07-31</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/youre-exhausted-because-you-keep-explaining-yourself</loc>
+    <lastmod>2025-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://amsborse.github.io/arsenal/writing/youre-not-here-to-converse-youre-here-to-connect</loc>
+    <lastmod>2025-08-05</lastmod>
+  </url>
 </urlset>
-
