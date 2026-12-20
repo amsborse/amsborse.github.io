@@ -92,7 +92,7 @@
       "labels": ["idea"],
       "audienceQuestion": "Can you forgive someone—and still decide never to let them back into the same role in your life?",
       "searchIntent": "informational-emotional-clarity",
-      "evidence": "The #1 breakout essay on Medium (`self-respect-knowing-when-to-step-away-from-a-conversation`, 1,626 views, 6.504 CTR) proves readers respond strongly to social friction, boundaries, and internal peace. No existing essay addresses forgiveness or resentment directly.",
+      "evidence": "The #1 breakout essay on Medium (`self-respect-knowing-when-to-step-away-from-a-conversation`, 1,626 views, 250 presentations, 6.504 Views/Presentations ratio in `scripts/Medium_Stats_With_Scoring.csv` — ratio >1.0 because views also arrive outside presentations) proves readers respond strongly to social friction, boundaries, and internal peace. No existing essay addresses forgiveness or resentment directly.",
       "relatedExistingEssays": [
         "self-respect-knowing-when-to-step-away-from-a-conversation",
         "youre-exhausted-because-you-keep-explaining-yourself",
@@ -247,7 +247,7 @@
       "labels": ["idea"],
       "audienceQuestion": "Why do intelligent people cling to rigid opinions when life is obviously uncertain?",
       "searchIntent": "informational-psychological",
-      "evidence": "Directly extends the latest essay (`the-most-dangerous-mistakes-happen-when-you-think-youre-right`, 2026-03-09) and `inference-vs-belief-...` (12 min, 78 views, 0.523 CTR) by tackling emotional comfort in certainty rather than just cognitive error.",
+      "evidence": "Directly extends the latest essay (`the-most-dangerous-mistakes-happen-when-you-think-youre-right`, 2026-03-09) and `inference-vs-belief-...` (12 min, 78 views, 149 presentations, 0.523 Views/Presentations ratio / 52.3%) by tackling emotional comfort in certainty rather than just cognitive error.",
       "relatedExistingEssays": [
         "the-most-dangerous-mistakes-happen-when-you-think-youre-right",
         "inference-vs-belief-the-fine-line-between-knowing-and-assuming",

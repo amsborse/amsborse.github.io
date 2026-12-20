@@ -6,11 +6,13 @@ All three proposals are **for owner review only**. No essay Markdown body text, 
 
 ## Selection Rationale
 
+> **Metric unit note**: In `scripts/Medium_Stats_With_Scoring.csv`, `CTR (Views/Presentations)` is a raw ratio rather than a percentage (values > `1.0` occur when views arrive outside presentations, e.g., `6.504` = `1,626 / 250`).
+
 | Pilot | Slug | Medium stats (`Medium_Stats_With_Scoring.csv`) | Why selected |
 | --- | --- | --- | --- |
-| #1 | `self-respect-knowing-when-to-step-away-from-a-conversation` | Rank #1 · 1,626 views · 769 reads · 47.3% read ratio · 6.504 CTR | Highest-performing breakout essay; strong life/boundaries query potential; tests emoji title + duplicate TOC + `Invisible Thinking Loops` linking |
-| #2 | `beyond-fate-understanding-karma-as-possibility` | 34 views · 16 reads · 47.1% read ratio · 0.301 CTR (Meaningful Sample) | Core spirituality/philosophy essay (10 min, 17 images); tests Sanskrit terminology, scripture attribution preservation, and high image-alt debt |
-| #3 | `stoicism-the-emperors-mirror-meditation-by-marcus-aurelius` | Rank #15 · 26 views · 14 reads · 53.8% read ratio · 0.241 CTR | Classical philosophy essay with **Marathi translation** (`hreflang` pilot) and direct *Meditations* quotes requiring accurate attribution |
+| #1 | `self-respect-knowing-when-to-step-away-from-a-conversation` | Rank #1 · 1,626 views · 769 reads · 47.3% read ratio · 6.504 Views/Presentations ratio | Highest-performing breakout essay; strong life/boundaries query potential; tests emoji title + duplicate TOC + `Invisible Thinking Loops` linking |
+| #2 | `beyond-fate-understanding-karma-as-possibility` | 34 views · 16 reads · 47.1% read ratio · 0.301 Views/Presentations ratio (Meaningful Sample) | Core spirituality/philosophy essay (10 min, 17 images); tests Sanskrit terminology, scripture attribution preservation, and high image-alt debt |
+| #3 | `stoicism-the-emperors-mirror-meditation-by-marcus-aurelius` | Rank #15 · 26 views · 14 reads · 53.8% read ratio · 0.241 Views/Presentations ratio | Classical philosophy essay with **Marathi translation** (`hreflang` pilot) and direct *Meditations* quotes requiring accurate attribution |
 
 ---
 
@@ -23,7 +25,7 @@ All three proposals are **for owner review only**. No essay Markdown body text, 
 
 | Field | Before (measured from `index.json` / `.md`) | Proposed After (pending owner approval) |
 | --- | --- | --- |
-| `<title>` | `🛡️ Self-Respect: Knowing When to Step Away From a Conversation` (62 chars, leading emoji) | `Self-Respect: When to Step Away From a Conversation` (51 chars; clean SERP fit, keeps voice) |
+| `<title>` | `🛡️ Self-Respect: Knowing When to Step Away From a Conversation` (63 UTF-16 chars, leading emoji) | `Self-Respect: When to Step Away From a Conversation` (51 chars; clean SERP fit, keeps voice) |
 | `<h1>` | Keep original unchanged unless owner wants emoji removed | Keep original unchanged |
 | `<meta description>` | `A reflective guide to boundaries, ego, and staying aligned without\u00a0conflict` (75 chars, NBSP, equals subtitle) | `How to recognize when a conversation drains your self-respect, separate ego from quiet boundaries, and step away without guilt or unnecessary drama.` (148 chars) |
 | Canonical | Self-canonical portfolio URL | Keep self-canonical; set Medium canonical link if Option A approved |
@@ -182,8 +184,8 @@ Generated dynamically by `buildArticleJsonLd` in `src/utils/seo.ts` with `articl
 
 | Field | Before (measured from `index.json` / `.md`) | Proposed After (pending owner approval) |
 | --- | --- | --- |
-| `<title>` | `🏛️Stoicism\u200a—\u200aThe Emperor’s Mirror: Meditation By Marcus Aurelius` (64 chars, leading emoji, hair spaces, singular `"Meditation"`) | `Stoicism & Meditations by Marcus Aurelius: The Emperor's Mirror` (63 chars) or `Marcus Aurelius's Meditations: A Practical Stoic Guide` (54 chars — fixes `"Meditation"` → `"Meditations"`) |
-| `<meta description>` | `If the storm doesn’t end, become the one who can walk through\u00a0it.` (65 chars, NBSP) | `Key lessons from Marcus Aurelius's Meditations on perception, control, memento mori, letting go, and inner peace—read alongside everyday modern anxiety.` (151 chars) |
+| `<title>` | `🏛️Stoicism\u200a—\u200aThe Emperor’s Mirror: Meditation By Marcus Aurelius` (65 UTF-16 chars, leading emoji, hair spaces, singular `"Meditation"`) | `Stoicism & Meditations by Marcus Aurelius: The Emperor's Mirror` (63 chars) or `Marcus Aurelius's Meditations: A Practical Stoic Guide` (54 chars — fixes `"Meditation"` → `"Meditations"`) |
+| `<meta description>` | `If the storm doesn’t end, become the one who can walk through\u00a0it.` (65 chars, NBSP) | `Key lessons from Marcus Aurelius's Meditations on perception, control, memento mori, letting go, and inner peace—read alongside everyday modern anxiety.` (152 chars) |
 | `hreflang` | Missing | `en`, `mr`, and `x-default` bidirectional links (**already implemented** in `ArticleReader.tsx` and `public/sitemap.xml`) |
 | `og:type` / `twitter:card` | `website` / `summary` | `article` / `summary_large_image` (**already implemented**) |
 | JSON-LD | None | `BlogPosting` (`workTranslation` → Marathi) + `Person` + `BreadcrumbList` (**already implemented**) |

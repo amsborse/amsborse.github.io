@@ -40,8 +40,8 @@ export function Seo({
   jsonLd,
 }: SeoProps) {
   const ld = jsonLd ? JSON.stringify(jsonLd) : "";
-  const altKey = alternates?.map((a) => `${a.hrefLang}:${a.path}`).join("|") ?? "";
-  const tagKey = tags?.join("|") ?? "";
+  const altJson = alternates?.length ? JSON.stringify(alternates) : "";
+  const tagJson = tags?.length ? JSON.stringify(tags) : "";
 
   useEffect(() => {
     const t = normalizeMetaText(title);
@@ -83,20 +83,20 @@ export function Seo({
       if (publishedTime)
         add("meta", { property: "article:published_time", content: publishedTime });
       if (author) add("meta", { property: "article:author", content: author });
-      if (tagKey) {
-        for (const g of tagKey.split("|")) {
-          if (g) add("meta", { property: "article:tag", content: normalizeMetaText(g) });
+      if (tagJson) {
+        for (const raw of JSON.parse(tagJson) as string[]) {
+          const normalized = normalizeMetaText(raw);
+          if (normalized) add("meta", { property: "article:tag", content: normalized });
         }
       }
     }
-    if (altKey) {
-      for (const e of altKey.split("|")) {
-        const i = e.indexOf(":");
-        if (i > 0) {
+    if (altJson) {
+      for (const alt of JSON.parse(altJson) as SeoAlternate[]) {
+        if (alt.hrefLang && alt.path) {
           add("link", {
             rel: "alternate",
-            hreflang: e.slice(0, i),
-            href: absoluteUrl(site.url, e.slice(i + 1)),
+            hreflang: alt.hrefLang,
+            href: absoluteUrl(site.url, alt.path),
           });
         }
       }
@@ -113,8 +113,8 @@ export function Seo({
     twitterCard,
     publishedTime,
     author,
-    tagKey,
-    altKey,
+    tagJson,
+    altJson,
     ld,
   ]);
 

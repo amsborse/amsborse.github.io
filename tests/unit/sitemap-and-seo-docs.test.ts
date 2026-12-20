@@ -8,8 +8,10 @@ const SITEMAP_PATH = path.join(ROOT, "public/sitemap.xml");
 const ROBOTS_PATH = path.join(ROOT, "public/robots.txt");
 const APP_PATH = path.join(ROOT, "src/App.tsx");
 const MEDIUM_INDEX_PATH = path.join(ROOT, "src/content/medium/index.json");
+const MEDIUM_REPORT_PATH = path.join(ROOT, "src/content/medium/import-report.json");
 const HAND_WRITTEN_DIR = path.join(ROOT, "src/content/articles");
 const BACKLOG_PATH = path.join(ROOT, "docs/seo/idea-backlog.json");
+const BACKLOG_MD_PATH = path.join(ROOT, "docs/seo/idea-backlog.md");
 const PILOT_PATH = path.join(ROOT, "docs/seo/pilot-proposals.md");
 
 const mediumIndex = JSON.parse(fs.readFileSync(MEDIUM_INDEX_PATH, "utf8")) as {
@@ -18,6 +20,10 @@ const mediumIndex = JSON.parse(fs.readFileSync(MEDIUM_INDEX_PATH, "utf8")) as {
   lang?: string;
   translationOf?: string;
 }[];
+const mediumReport = JSON.parse(fs.readFileSync(MEDIUM_REPORT_PATH, "utf8")) as {
+  imported: unknown[];
+  skipped: { file: string; reason: string }[];
+};
 const handWrittenSlugs = fs
   .readdirSync(HAND_WRITTEN_DIR)
   .filter((f) => f.endsWith(".md"))
@@ -44,8 +50,9 @@ describe("sitemap.xml and robots.txt", () => {
     expect(fs.readFileSync(ROBOTS_PATH, "utf8")).toContain(`Sitemap: ${SITE_URL}/sitemap.xml`);
   });
 
-  it("covers every non-redirect static route in App.tsx and excludes redirect routes", () => {
+  it("covers every indexable non-redirect static route in App.tsx and excludes redirect and noIndex routes", () => {
     const app = fs.readFileSync(APP_PATH, "utf8");
+    const noIndexRoutes = new Set(["/experiments", "/404"]);
     const redirectRoutes = new Set(
       [
         ...app.matchAll(/<Route\s+path="([^"]+)"\s+element={<(?:Redirect|WritingSlugRedirect)/g),
@@ -56,7 +63,7 @@ describe("sitemap.xml and robots.txt", () => {
       /<Route\s+path="([^"]+)"\s+element={<(?!Redirect|WritingSlugRedirect)/g
     )) {
       const route = `/${match[1]}`;
-      if (route.includes(":") || route === "/*" || route === "/404") continue;
+      if (route.includes(":") || route === "/*" || noIndexRoutes.has(route)) continue;
       nonRedirectStatic.add(route);
     }
 
@@ -66,6 +73,9 @@ describe("sitemap.xml and robots.txt", () => {
     }
     for (const route of redirectRoutes) {
       expect(staticSet.has(route), `redirect route should not be in sitemap: ${route}`).toBe(false);
+    }
+    for (const route of noIndexRoutes) {
+      expect(staticSet.has(route), `noIndex route should not be in sitemap: ${route}`).toBe(false);
     }
   });
 
@@ -87,8 +97,15 @@ describe("sitemap.xml and robots.txt", () => {
 });
 
 describe("SEO Phase 1 & Phase 2 docs", () => {
-  it("keeps idea-backlog.json valid, deduplicated, and ideas-only", () => {
+  it("keeps idea-backlog.json valid, deduplicated, synced with corpus counts and markdown, and ideas-only", () => {
     const backlog = JSON.parse(fs.readFileSync(BACKLOG_PATH, "utf8")) as {
+      meta: {
+        deduplicatedAgainst: {
+          publishedMediumEssays: number;
+          publishedHandWrittenEssays: number;
+          checkedUnpublishedMediumDrafts: number;
+        };
+      };
       ideas: {
         id: string;
         workingTitle: string;
@@ -107,6 +124,20 @@ describe("SEO Phase 1 & Phase 2 docs", () => {
         priority: string;
       }[];
     };
+
+    const unpublishedDrafts = mediumReport.skipped.filter(
+      (item) => item.reason === "unpublished draft"
+    );
+    expect(backlog.meta.deduplicatedAgainst.publishedMediumEssays).toBe(mediumIndex.length);
+    expect(backlog.meta.deduplicatedAgainst.publishedHandWrittenEssays).toBe(
+      handWrittenSlugs.length
+    );
+    expect(backlog.meta.deduplicatedAgainst.checkedUnpublishedMediumDrafts).toBe(
+      unpublishedDrafts.length
+    );
+
+    const backlogMd = fs.readFileSync(BACKLOG_MD_PATH, "utf8");
+    const normalizedMd = backlogMd.replaceAll("*", "");
 
     expect(backlog.ideas.length).toBeGreaterThanOrEqual(6);
     const ids = new Set<string>();
@@ -132,6 +163,9 @@ describe("SEO Phase 1 & Phase 2 docs", () => {
         expect(allArticleSlugs.has(slug), `unknown related slug: ${slug}`).toBe(true);
       }
       expect(allArticleSlugs.has(idea.id)).toBe(false);
+      expect(backlogMd).toContain(`\`${idea.id}\``);
+      expect(backlogMd).toContain(idea.priority);
+      expect(normalizedMd).toContain(idea.workingTitle);
     }
   });
 

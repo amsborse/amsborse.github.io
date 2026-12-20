@@ -47,6 +47,7 @@ describe("seo helpers", () => {
     expect(absoluteUrl("https://amsborse.github.io", "https://example.com/img.webp")).toBe(
       "https://example.com/img.webp"
     );
+    expect(absoluteUrl("https://amsborse.github.io/", "")).toBe("https://amsborse.github.io/");
   });
 
   it("formats reading time as ISO 8601 duration", () => {
@@ -205,5 +206,46 @@ describe("Seo component", () => {
     expect(document.querySelectorAll("[data-seo-managed]")).toHaveLength(0);
     expect(document.querySelector('meta[property="article:published_time"]')).toBeNull();
     expect(document.querySelector('meta[property="article:author"]')).toBeNull();
+  });
+
+  it("handles tags containing pipes, blanks, noIndex, and route transitions without stale tags", async () => {
+    await mountSeo({
+      title: "Akshay Borse — Notes",
+      description: "Testing edge cases.",
+      path: "/arsenal/writing/edge",
+      type: "article",
+      noIndex: true,
+      tags: ["Faith | Reason", "   ", "\u00a0Mindfulness\u200a"],
+      alternates: [
+        { hrefLang: "en", path: "/arsenal/writing/edge" },
+        { hrefLang: "mr", path: "https://amsborse.github.io/arsenal/writing/edge-mr" },
+      ],
+    });
+
+    expect(document.title).toBe("Akshay Borse — Notes");
+    expect(document.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe("noindex");
+    expect(
+      Array.from(document.querySelectorAll('meta[property="article:tag"]'), (el) =>
+        el.getAttribute("content")
+      )
+    ).toEqual(["Faith | Reason", "Mindfulness"]);
+    expect(
+      Array.from(document.querySelectorAll('link[rel="alternate"][hreflang]'), (el) => [
+        el.getAttribute("hreflang"),
+        el.getAttribute("href"),
+      ])
+    ).toEqual([
+      ["en", "https://amsborse.github.io/arsenal/writing/edge"],
+      ["mr", "https://amsborse.github.io/arsenal/writing/edge-mr"],
+    ]);
+
+    await act(async () =>
+      root!.render(createElement(Seo, { title: "Home", path: "/", type: "website" }))
+    );
+    expect(document.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe(
+      "index, follow"
+    );
+    expect(document.querySelectorAll("[data-seo-managed]")).toHaveLength(0);
+    expect(document.querySelector('meta[property="article:tag"]')).toBeNull();
   });
 });

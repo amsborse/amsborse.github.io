@@ -22,7 +22,7 @@ Before this change, two domains were mixed across SEO files:
 | --- | --- | --- |
 | `src/data/socials.ts` (`links.siteUrl`) | `https://amsborse.github.io` | `https://amsborse.github.io` (unchanged) |
 | `public/robots.txt` | `https://amsborse.github.io/sitemap.xml` | `https://amsborse.github.io/sitemap.xml` (unchanged) |
-| `public/sitemap.xml` | Mixed: 19× `amsborse.github.io` + 1× `https://amsborse.com/sessions` | Unified: 103× `https://amsborse.github.io` via `scripts/generate-sitemap.mjs` |
+| `public/sitemap.xml` | Mixed: 19× `amsborse.github.io` + 1× `https://amsborse.com/sessions` | Unified: 102× `https://amsborse.github.io` via `scripts/generate-sitemap.mjs` |
 | `scripts/copy-404.mjs` | `https://amsborse.com/sessions/` | Flagged for owner decision (left unchanged) |
 | `src/pages/Sessions.tsx` | `path="/sessions"` (resolves to `amsborse.github.io`), `image="https://amsborse.com/..."` | Flagged for owner decision (left unchanged) |
 
@@ -47,9 +47,9 @@ Also `public/timeline/index.html` uses `<meta http-equiv="refresh" content="0; u
 ## 4. Sitemap & Robots
 
 - **`public/robots.txt`**: Valid (`User-agent: *`, `Allow: /`, `Sitemap: https://amsborse.github.io/sitemap.xml`).
-- **`public/sitemap.xml` (before)**: Only **20 URLs**. Missing all **68 imported Medium essays**, missing `/experiments`, missing 10+ learning/lab routes, missing `<lastmod>` dates, missing `hreflang` alternates for the 3 Marathi/English pairs, and included cross-domain `https://amsborse.com/sessions`.
-- **`public/sitemap.xml` (after)**: Generated deterministically by `scripts/generate-sitemap.mjs` with **103 URLs**:
-  - 30 non-redirect static routes from `src/App.tsx`
+- **`public/sitemap.xml` (before)**: Only **20 URLs**. Missing all **68 imported Medium essays**, missing 10+ learning/lab routes, missing `<lastmod>` dates, missing `hreflang` alternates for the 3 Marathi/English pairs, and included cross-domain `https://amsborse.com/sessions`.
+- **`public/sitemap.xml` (after)**: Generated deterministically by `scripts/generate-sitemap.mjs` with **102 URLs**:
+  - 29 indexable non-redirect static routes from `src/App.tsx` (excludes `/experiments` and `/404`, which render `<Seo noIndex />`)
   - 5 hand-written engineering essays with `<lastmod>`
   - 68 imported Medium essays with `<lastmod>` and bidirectional `xhtml:link rel="alternate" hreflang` (`en`, `mr`, `x-default`) for all 3 English ↔ Marathi translation pairs.
 - Guardrail: `node scripts/generate-sitemap.mjs --check` and `tests/unit/sitemap-and-seo-docs.test.ts` fail if `public/sitemap.xml` drifts out of sync.

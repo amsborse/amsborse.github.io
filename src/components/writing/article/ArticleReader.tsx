@@ -80,9 +80,9 @@ export function ArticleReader({
     <>
       <Seo
         title={post.title}
-        description={description}
+        description={description || undefined}
         path={`/arsenal/writing/${post.slug}`}
-        image={post.cover}
+        image={post.cover || undefined}
         type="article"
         twitterCard={post.cover ? "summary_large_image" : "summary"}
         publishedTime={post.date}

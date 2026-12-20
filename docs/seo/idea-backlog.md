@@ -4,6 +4,8 @@
 
 Source of truth (machine-validated): [`docs/seo/idea-backlog.json`](idea-backlog.json)
 
+> **Metric unit note**: Read ratios in `idea-backlog.json` are percentages (`reads / views`, e.g., `68.8%`). Medium's `CTR (Views/Presentations)` column in `scripts/Medium_Stats_With_Scoring.csv` is a raw **Views/Presentations ratio** (not a percentage), so values above `1.0` occur when views arrive from outside presentations (e.g., `6.504` = `1,626 views / 250 presentations`).
+
 ## Deduplication Scope
 
 - Checked against all **68 published imported Medium essays** and **5 hand-written engineering essays**.

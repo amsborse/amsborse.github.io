@@ -20,9 +20,10 @@ const DEFAULT_ROOT = path.join(__dirname, "..");
 export const SITE_URL = "https://amsborse.github.io";
 
 /**
- * Canonical non-redirect static routes listed in `src/App.tsx`.
+ * Canonical indexable non-redirect static routes listed in `src/App.tsx`.
  * Excludes client-side redirects (`/writing`, `/contact`, `/arsenal`, `/algorithm`, `/motion`,
- * `/aether-lab`), error routes (`/404`, `*`), and parameterized routes (`:slug`, `:problemId`).
+ * `/aether-lab`), `noindex` pages (`/experiments`, `/404`), error routes (`*`), and parameterized
+ * routes (`:slug`, `:problemId`).
  */
 export const STATIC_ROUTES = [
   "/",
@@ -54,7 +55,6 @@ export const STATIC_ROUTES = [
   "/arsenal/anomaly-matrix",
   "/arsenal/gravity-well",
   "/arsenal/quantum-mesh",
-  "/experiments",
 ];
 
 function escapeXml(value) {
@@ -198,6 +198,6 @@ function main() {
   console.log(`Wrote ${loadSitemapEntries(DEFAULT_ROOT).length} URLs to public/sitemap.xml.`);
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   main();
 }
