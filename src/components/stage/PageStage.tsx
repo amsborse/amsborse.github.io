@@ -1,7 +1,9 @@
-import { lazy, Suspense, useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
+import { lazy, Suspense, useRef, useSyncExternalStore, type ReactNode } from "react";
 import { LazyDesignPlate } from "@/designs/LazyDesignPlate";
 import { designById } from "@/designs/registry";
 import { useDocumentDesign } from "@/theme/useDocumentDesign";
+import { PlateAmbientLayer } from "./PlateAmbientLayer";
+import { useLiveVisibility } from "./useLiveVisibility";
 import "./page-stage.css";
 
 /** Motifs the earlier line-art stage knows how to draw. */
@@ -45,7 +47,7 @@ function subscribeToReducedMotion(onChange: () => void) {
   return () => query.removeEventListener("change", onChange);
 }
 /** The reader's reduced-motion setting, kept current while the page is open. */
-function usePrefersReducedMotion(): boolean {
+export function usePrefersReducedMotion(): boolean {
   return useSyncExternalStore(
     subscribeToReducedMotion,
     () => window.matchMedia(reducedMotionQuery).matches,
@@ -84,7 +86,7 @@ function PlateStage({ motif, eyebrow, title, lede, children, count = 0 }: StageP
   const treatment = designById(useDocumentDesign()).plate;
   // Follows the system setting live, so turning reduced motion on mid-visit stills the stage.
   const still = usePrefersReducedMotion();
-  useStageLife(stage, still);
+  useLiveVisibility(stage, still);
   const base = `${import.meta.env.BASE_URL}assets/cinematic/${plates[motif]}/${plates[motif]}-${theme}`;
   return (
     <section
@@ -96,18 +98,21 @@ function PlateStage({ motif, eyebrow, title, lede, children, count = 0 }: StageP
       <div className="page-stage__static" aria-hidden="true">
         <div className="page-stage__plate">
           {!treatment ? (
-            <picture key={theme}>
-              <source media="(max-width: 720px)" srcSet={`${base}-960.webp`} />
-              <img
-                className="page-stage__art"
-                src={`${base}.webp`}
-                alt=""
-                width={1672}
-                height={941}
-                decoding="async"
-                fetchPriority="high"
-              />
-            </picture>
+            <>
+              <picture key={theme}>
+                <source media="(max-width: 720px)" srcSet={`${base}-960.webp`} />
+                <img
+                  className="page-stage__art"
+                  src={`${base}.webp`}
+                  alt=""
+                  width={1672}
+                  height={941}
+                  decoding="async"
+                  fetchPriority="high"
+                />
+              </picture>
+              <PlateAmbientLayer motif={motif} theme={theme} />
+            </>
           ) : (
             <LazyDesignPlate chapter={motif} treatment={treatment} theme={theme} />
           )}
@@ -123,59 +128,4 @@ function PlateStage({ motif, eyebrow, title, lede, children, count = 0 }: StageP
       </div>
     </section>
   );
-}
-
-/**
- * Runs the stage's live layers only while it is on screen, and lets the plate lean a few pixels
- * toward the pointer. Reduced motion and touch devices keep the plate still.
- */
-function useStageLife(stage: React.RefObject<HTMLElement | null>, still: boolean) {
-  useEffect(() => {
-    const element = stage.current;
-    if (!element || typeof IntersectionObserver === "undefined") return;
-    if (still) return;
-
-    let onScreen = false;
-    const sync = () => {
-      element.dataset.live = String(onScreen && !document.hidden);
-    };
-    const observer = new IntersectionObserver(([entry]) => {
-      onScreen = entry.isIntersecting;
-      sync();
-    });
-    observer.observe(element);
-    document.addEventListener("visibilitychange", sync);
-
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    let frame = 0;
-    let targetX = 0;
-    let targetY = 0;
-    let x = 0;
-    let y = 0;
-    const step = () => {
-      x += (targetX - x) * 0.06;
-      y += (targetY - y) * 0.06;
-      element.style.setProperty("--lean-x", x.toFixed(4));
-      element.style.setProperty("--lean-y", y.toFixed(4));
-      frame =
-        Math.abs(targetX - x) + Math.abs(targetY - y) > 0.002 ? requestAnimationFrame(step) : 0;
-    };
-    const onPointer = (event: PointerEvent) => {
-      if (!onScreen) return;
-      targetX = (event.clientX / window.innerWidth - 0.5) * 2;
-      targetY = (event.clientY / window.innerHeight - 0.5) * 2;
-      if (!frame) frame = requestAnimationFrame(step);
-    };
-    if (fine) window.addEventListener("pointermove", onPointer, { passive: true });
-
-    return () => {
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", sync);
-      window.removeEventListener("pointermove", onPointer);
-      cancelAnimationFrame(frame);
-      delete element.dataset.live;
-      element.style.removeProperty("--lean-x");
-      element.style.removeProperty("--lean-y");
-    };
-  }, [stage, still]);
 }

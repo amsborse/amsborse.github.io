@@ -2,53 +2,54 @@
 
 /* Design "map" (Route). Everything is scoped under [data-design="map"]. */
 html[data-design="map"][data-theme="dark"] {
-  --lt-bg: #050b16;
-  --lt-bg-2: #0a1424;
-  --lt-surface: #0b1626;
-  --lt-text: #eef3fb;
-  --lt-muted: #a9b8cf;
-  --lt-line: rgba(150, 185, 235, 0.2);
-  --lt-accent: #ffb454;
-  --lt-accent-ink: #ffc678;
-  --lt-on-accent: #1a1204;
-  --map-ocean-a: #0c2340;
-  --map-ocean-b: #07142a;
-  --map-land: #11243d;
-  --map-coast: #5f86b8;
-  --map-grat: rgba(120, 160, 215, 0.13);
-  --map-grat2: rgba(120, 160, 215, 0.2);
-  --map-glow: #ffb454;
-  --map-halo: #050b16;
-  --map-place: #7f99bd;
-  --map-panel: rgba(8, 17, 32, 0.96);
-  --map-card: rgba(255, 255, 255, 0.035);
+  --lt-bg: #07080d;
+  --lt-bg-2: #0c0e13;
+  --lt-surface: #111516;
+  --lt-text: #f4f1ea;
+  --lt-muted: #a9aba2;
+  --lt-line: rgba(244, 241, 234, 0.12);
+  --lt-accent: #f2a93b;
+  --lt-accent-ink: #ffc163;
+  --lt-on-accent: #1a1206;
+  --map-ocean-a: #13151a;
+  --map-ocean-b: #07080d;
+  --map-land: #191c21;
+  --map-coast: rgba(242, 169, 59, 0.34);
+  --map-grat: rgba(244, 241, 234, 0.06);
+  --map-grat2: rgba(242, 169, 59, 0.12);
+  --map-glow: #f2a93b;
+  --map-halo: #07080d;
+  --map-place: #7f8279;
+  --map-panel: rgba(11, 13, 17, 0.96);
+  --map-card: rgba(244, 241, 234, 0.035);
 }
 html[data-design="map"][data-theme="light"] {
-  --lt-bg: #f1e7d0;
-  --lt-bg-2: #e8dbbd;
-  --lt-surface: #fbf5e6;
-  --lt-text: #2a2016;
-  --lt-muted: #5e4e3a;
-  --lt-line: rgba(90, 60, 25, 0.26);
-  --lt-accent: #b8431a;
-  --lt-accent-ink: #9a3412;
-  --lt-on-accent: #fff8ef;
-  --map-ocean-a: #ece0c3;
-  --map-ocean-b: #dccfa9;
-  --map-land: #f7efd9;
-  --map-coast: #7a5c35;
-  --map-grat: rgba(110, 80, 40, 0.14);
-  --map-grat2: rgba(110, 80, 40, 0.22);
-  --map-glow: #b8431a;
-  --map-halo: #f1e7d0;
-  --map-place: #7a6445;
-  --map-panel: rgba(251, 245, 230, 0.97);
+  --lt-bg: #f5f0e6;
+  --lt-bg-2: #ece5d8;
+  --lt-surface: #fffdf9;
+  --lt-text: #1c1917;
+  --lt-muted: #4a463f;
+  --lt-line: rgba(68, 64, 60, 0.16);
+  --lt-accent: #9a4a06;
+  --lt-accent-ink: #b45309;
+  --lt-on-accent: #ffffff;
+  --map-ocean-a: #ece5d8;
+  --map-ocean-b: #e4dccb;
+  --map-land: #fbf8f2;
+  --map-coast: #8c6a3e;
+  --map-grat: rgba(90, 68, 38, 0.1);
+  --map-grat2: rgba(154, 74, 6, 0.16);
+  --map-glow: #9a4a06;
+  --map-halo: #f5f0e6;
+  --map-place: #6f685f;
+  --map-panel: rgba(255, 253, 249, 0.97);
   --map-card: rgba(120, 80, 30, 0.05);
-  --lt-shadow: 0 18px 50px -24px rgba(70, 45, 20, 0.4);
+  --lt-shadow: 0 18px 50px -24px rgba(68, 64, 60, 0.25);
 }
 html[data-design="map"] {
-  --lt-font: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --lt-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --lt-font:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --lt-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --lt-radius: 6px;
   --map-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }

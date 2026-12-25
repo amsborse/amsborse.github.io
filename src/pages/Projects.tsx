@@ -4,7 +4,6 @@ import { LearningInteractiveCard } from "@/components/learning/LearningInteracti
 import { HUB_CARD_GRID } from "@/components/InteractiveCard";
 import { PageStage } from "@/components/stage/PageStage";
 import { Seo } from "@/components/Seo";
-import { SelectedWork } from "@/components/SelectedWork";
 import { EarlierWork } from "@/components/EarlierWork";
 import { projectCategories, projects, type ProjectCategory } from "@/data";
 import { ARSENAL_HUB_SECTIONS } from "@/data/arsenalTopics";
@@ -44,12 +43,8 @@ export default function ProjectsPage() {
           motif="projects"
           eyebrow="Projects"
           title="Projects & Systems Arsenal"
-          lede="Software builds, product systems, interactive labs, and algorithm visualizers."
+          lede="Open-source tools, full-stack products, systems research, and interactive visual labs."
         />
-
-        <div className="mb-16">
-          <SelectedWork embedded />
-        </div>
 
         <nav className="project-filters" aria-label="Filter projects">
           {filters.map((item) => (

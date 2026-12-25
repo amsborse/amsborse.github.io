@@ -2,29 +2,29 @@
 
 /* Quest: night is the default, light is a warm daytime map. One accent: amber at night, ember by day. */
 [data-design="quest"] {
-  --q-bg: #060b1c;
-  --q-panel: rgba(13, 21, 44, 0.92);
-  --q-panel2: rgba(22, 33, 64, 0.95);
-  --q-line: rgba(160, 185, 255, 0.16);
-  --q-text: #f3f6ff;
-  --q-muted: #b4bfdc;
-  --q-acc: #ffbf47;
-  --q-on: #1a1200;
-  --q-glow: rgba(255, 191, 71, 0.35);
-  --q-shadow: 0 18px 50px rgba(0, 0, 10, 0.55);
-  --q-disp: "Space Grotesk", Inter, system-ui, sans-serif;
+  --q-bg: #07080d;
+  --q-panel: rgba(17, 21, 22, 0.92);
+  --q-panel2: rgba(23, 27, 28, 0.96);
+  --q-line: rgba(244, 241, 234, 0.14);
+  --q-text: #f4f1ea;
+  --q-muted: #a9aba2;
+  --q-acc: #f2a93b;
+  --q-on: #1a1206;
+  --q-glow: rgba(242, 169, 59, 0.32);
+  --q-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  --q-disp: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
 }
 html[data-theme="light"][data-design="quest"] {
-  --q-bg: #f4ecd9;
-  --q-panel: rgba(255, 250, 240, 0.96);
-  --q-panel2: #fffaf0;
-  --q-line: rgba(80, 55, 20, 0.16);
-  --q-text: #231c10;
-  --q-muted: #5d513f;
-  --q-acc: #c2410c;
-  --q-on: #fff;
-  --q-glow: rgba(194, 65, 12, 0.22);
-  --q-shadow: 0 14px 36px rgba(90, 60, 20, 0.22);
+  --q-bg: #f5f0e6;
+  --q-panel: rgba(255, 253, 249, 0.96);
+  --q-panel2: #fffdf9;
+  --q-line: rgba(68, 64, 60, 0.16);
+  --q-text: #1c1917;
+  --q-muted: #4a463f;
+  --q-acc: #9a4a06;
+  --q-on: #ffffff;
+  --q-glow: rgba(154, 74, 6, 0.22);
+  --q-shadow: 0 14px 36px rgba(68, 64, 60, 0.18);
 }
 [data-design="quest"] .q-app,
 [data-design="quest"] .q-app * {

@@ -1,34 +1,27 @@
 import type { ShowcaseProject } from "./types";
 
-const projectImage = (file: string, alt: string, width = 1440, height = 900) => ({
-  src: `${import.meta.env.BASE_URL}projects/${file}`,
+const cinematicPlate = (id: string, alt: string) => ({
+  src: `${import.meta.env.BASE_URL}projects/cinematic/${id}-dark.webp`,
+  lightSrc: `${import.meta.env.BASE_URL}projects/cinematic/${id}-light.webp`,
   alt,
-  width,
-  height,
+  width: 1440,
+  height: 900,
 });
 
 export const showcase: ShowcaseProject[] = [
   {
     id: "sutra",
-    title: "Sutra",
+    title: "Sutra / Vishwakarma",
     summary:
-      "A local-first personal intelligence workspace: research, spaced-repetition memory, and autonomous coding agents in one place.",
-    tags: ["React 19", "Three.js / WebGPU", "Fastify", "PostgreSQL", "Agents"],
+      "A federated multi-agent operating system: Vishwakarma architecture and governance, Manthan living newspaper, Kriya autonomous coding fleet, Yantra UI foundry, Katha storytelling pipeline, Swadhyay personal intelligence, Viveka routing, and Smriti memory.",
+    tags: ["TypeScript", "React 19", "Multi-Agent", "Fastify", "PostgreSQL"],
     images: [
-      projectImage(
-        "sutra-home.webp",
-        "Sutra workspace home screen with its personal intelligence dashboard."
-      ),
-      projectImage(
-        "sutra-kriya.webp",
-        "Sutra Kriya interface for autonomous coding agent workflows."
-      ),
-      projectImage(
-        "sutra-artha.webp",
-        "Sutra Artha research interface organizing knowledge and sources."
+      cinematicPlate(
+        "sutra",
+        "Floating golden astronomical sphere encircled by glass orbital rings above a mossy stone sanctuary island with three warm-lit pavilions."
       ),
     ],
-    status: "Private · in active development",
+    status: "Private federation · in active development",
     links: [],
   },
   {
@@ -38,13 +31,10 @@ export const showcase: ShowcaseProject[] = [
       "An editorial reading platform where concept-heavy essays unfold visually, scene by scene.",
     tags: ["React", "Motion", "Editorial design"],
     images: [
-      {
-        ...projectImage(
-          "invisible-loops-dark.webp",
-          "Invisible Loops essay page with a dark editorial reading layout."
-        ),
-        lightSrc: `${import.meta.env.BASE_URL}projects/invisible-loops-light.webp`,
-      },
+      cinematicPlate(
+        "invisible-loops",
+        "Sculptural translucent glass Möbius archway curving over a calm reflective pool beside mossy stepping stones and a glowing amber lantern."
+      ),
     ],
     links: [
       { label: "Live", href: "https://invisible-loops.vercel.app" },
@@ -58,9 +48,9 @@ export const showcase: ShowcaseProject[] = [
       "An interactive skill-tree canvas mapping emotions, thought loops and CBT/ACT patterns.",
     tags: ["React Flow", "TypeScript", "Data viz"],
     images: [
-      projectImage(
-        "thought-loop-skill-tree.webp",
-        "Thought Loop Explorer canvas showing a connected skill tree of emotions and thought patterns."
+      cinematicPlate(
+        "thought-loop",
+        "Ancient sculpted bonsai tree growing from a mossy stone islet with tiny warm amber lantern sparks mirrored on calm lake water."
       ),
     ],
     links: [{ label: "Code", href: "https://github.com/amsborse/Thought-Loop-Explorer" }],
@@ -72,15 +62,10 @@ export const showcase: ShowcaseProject[] = [
       "A cinematic smart-TV home screen for LG webOS and Fire TV: moon phase, flip clock, weather, calendar — built for 10-foot viewing.",
     tags: ["Vanilla JS", "CSS", "webOS", "Android TV"],
     images: [
-      {
-        ...projectImage(
-          "tv-home-dark.webp",
-          "Ambient TV Home screen showing a moon phase, large clock, weather, and calendar across a dark interface.",
-          1600,
-          900
-        ),
-        lightSrc: `${import.meta.env.BASE_URL}projects/tv-home-light.webp`,
-      },
+      cinematicPlate(
+        "ambient-tv",
+        "Minimalist lakeside cedar pavilion framing calm misty mountain ridges and golden light reflecting on mirror-still water."
+      ),
     ],
     status: "Personal build",
     links: [],
@@ -92,9 +77,9 @@ export const showcase: ShowcaseProject[] = [
       "A cognitive-signature visualizer that maps behavioral traits as a living identity graph.",
     tags: ["React", "Canvas", "Simulation"],
     images: [
-      projectImage(
-        "karma-identity-graph.webp",
-        "Karma Simulator identity graph visualizing behavioral traits as connected nodes."
+      cinematicPlate(
+        "karma",
+        "Suspended brushed-brass and glass astrolabe rings hovering serenely over concentric golden water ripples flanked by mossy islets."
       ),
     ],
     links: [{ label: "Code", href: "https://github.com/amsborse/KarmaSimulator" }],
@@ -106,11 +91,9 @@ export const showcase: ShowcaseProject[] = [
       "An AI-powered career operating system: job-application autofill, résumé and cover-letter tooling, and application tracking in one workspace.",
     tags: ["Next.js", "Chrome MV3", "FastAPI", "Python"],
     images: [
-      projectImage(
-        "careeros-landing.webp",
-        'CareerOS landing page with the headline "Your career, orchestrated" and links to the application tracker and ApplyPilot.',
-        1440,
-        850
+      cinematicPlate(
+        "careeros",
+        "Curved path of mossy stone stepping slabs lined with glowing amber lanterns leading across calm water to a warm-lit lakeside pavilion gate."
       ),
     ],
     links: [{ label: "Code", href: "https://github.com/Oblivion-Labs-Dev/CareerOS" }],

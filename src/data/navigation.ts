@@ -6,11 +6,10 @@ import type { NavItem } from "./types";
 
 export const navItems: NavItem[] = [
   { to: "/", label: "Home" },
+  { to: "/timeline", label: "Timeline" },
   { to: "/experience", label: "Experience" },
   { to: "/projects", label: "Projects" },
-  { to: "/sessions", label: "Sessions" },
+  { to: "/connect", label: "Connect" },
   { to: "/arsenal/writing", label: "Writing" },
-  { to: "/learning", label: "Learning" },
   { to: "/about", label: "About" },
-  { to: "/timeline/site/index.html", label: "Timeline", external: true },
 ];

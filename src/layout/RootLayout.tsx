@@ -1,15 +1,10 @@
 import { DesignEffects } from "@/components/DesignEffects";
-import { lazy, Suspense, useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
-import Lenis from "lenis";
 import { Footer } from "./Footer";
 import { Navbar } from "./Navbar";
 import { SkyField } from "@/components/sky/SkyField";
 import { isImmersiveSandbox, shouldDisableGlobalEffects } from "@/layout/immersiveRoutes";
-import { readFlashcardAnimationPriority } from "@/lib/flashcardAnimationPriority";
-import { registerGlide } from "@/layout/pageScroll";
-import { startLenisLoop } from "@/lib/lenisLoop";
 
 const LazyInteractiveParticles = lazy(() =>
   import("@/components/InteractiveParticles").then((mod) => ({
@@ -22,7 +17,7 @@ function PageSkeleton() {
     // A full screen tall, so the footer starts below the fold and does not jump when the page arrives.
     <div className="flex min-h-[100svh] items-center justify-center">
       <div className="flex flex-col items-center gap-3">
-        <div className="h-6 w-6 animate-spin rounded-full border-2 border-[var(--color-accent)] border-t-transparent" />
+        <div className="h-6 w-6 animate-spin rounded-full border-2 border-[var(--color-accent)] border-t-transparent motion-reduce:animate-none" />
         <span className="font-mono text-sm tracking-wider text-[var(--color-ink-muted)]">
           Loading…
         </span>
@@ -33,9 +28,6 @@ function PageSkeleton() {
 
 export function RootLayout() {
   const location = useLocation();
-  const prefersReducedMotion = useReducedMotion();
-  const lenisRef = useRef<Lenis | null>(null);
-  const lastPathRef = useRef(location.pathname);
 
   const isHome = location.pathname === "/";
   const isImmersive = isImmersiveSandbox(location.pathname);
@@ -44,62 +36,16 @@ export function RootLayout() {
   const wantsParticles = new URLSearchParams(location.search).get("ambient") === "particles";
 
   useEffect(() => {
-    if (disableGlobalEffects || prefersReducedMotion) {
-      lenisRef.current = null;
-      return;
-    }
-
-    const lenis = new Lenis({
-      duration: 1.5,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: "vertical",
-      gestureOrientation: "vertical",
-      smoothWheel: true,
-      anchors: { offset: -80 },
-    });
-
-    lenisRef.current = lenis;
-    registerGlide((target) => lenis.scrollTo(target, { offset: -80 }));
-
-    // Lenis only gets frames while a smooth scroll is in flight; idle pages draw nothing.
-    const loop = startLenisLoop(lenis, {
-      isHeld: () => document.hidden || readFlashcardAnimationPriority().motion,
-    });
-
-    return () => {
-      loop.stop();
-      registerGlide(null);
-      lenis.destroy();
-      lenisRef.current = null;
-    };
-  }, [disableGlobalEffects, prefersReducedMotion]);
-
-  useEffect(() => {
-    const samePage = lastPathRef.current === location.pathname;
-    lastPathRef.current = location.pathname;
-    // In-page anchor clicks are already glided by Lenis; a second scrollTo here
-    // would restart the motion mid-way.
-    if (samePage && location.hash && lenisRef.current) return;
-
     if (location.hash) {
-      const id = location.hash.replace("#", "");
+      const id = location.hash.slice(1);
       const element = document.getElementById(id);
       if (element) {
-        if (lenisRef.current) {
-          lenisRef.current.scrollTo(element);
-        } else {
-          element.scrollIntoView();
-        }
+        element.scrollIntoView({ behavior: "auto", block: "start" });
         return;
       }
     }
 
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { immediate: true });
-    }
-    window.scrollTo(0, 0);
-    document.body.scrollTop = 0;
-    document.documentElement.scrollTop = 0;
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
   }, [location.pathname, location.hash]);
 
   return (
@@ -129,19 +75,14 @@ export function RootLayout() {
         className={`relative z-10 ${isImmersive ? "min-h-0 flex-1 overflow-hidden" : "flex-1"}`}
         tabIndex={-1}
       >
-        <motion.div
+        <div
           key={location.pathname}
           className={isImmersive ? "flex h-full min-h-0 flex-col" : undefined}
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={
-            prefersReducedMotion ? { duration: 0 } : { duration: 0.45, ease: [0.16, 1, 0.3, 1] }
-          }
         >
           <Suspense fallback={<PageSkeleton />}>
             <Outlet />
           </Suspense>
-        </motion.div>
+        </div>
       </main>
       {!isImmersive && <Footer />}
     </div>

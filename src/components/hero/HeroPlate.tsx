@@ -48,6 +48,16 @@ const CALLOUTS: Record<ServiceId, PlatePoint & { side: "left" | "right" }> = {
 };
 const IDLE_CALLOUTS: readonly ServiceId[] = ["gateway", "policy", "inference", "observability"];
 
+/** Pavilion lanterns that softly cycle on/off with pure CSS (zero shader/rAF cost). */
+const HERO_LAMPS: readonly { id: ServiceId; duration: number; delay: number }[] = [
+  { id: "gateway", duration: 9.2, delay: 0 },
+  { id: "policy", duration: 10.6, delay: 2.1 },
+  { id: "orchestrator", duration: 8.8, delay: 4.3 },
+  { id: "inference", duration: 9.8, delay: 1.4 },
+  { id: "storage", duration: 11.2, delay: 3.6 },
+  { id: "observability", duration: 8.4, delay: 5.1 },
+];
+
 /** Small line icons for the callouts, drawn in the same stroke style as the proof strip. */
 function CalloutIcon({ id }: { id: ServiceId }) {
   const paths: Record<ServiceId, string> = {
@@ -128,7 +138,9 @@ function routesFor(state: HeroState): { id: string; d: string; kind: RouteKind }
   return [...out.values()];
 }
 
-const MAX_CANVAS_WIDTH = 2400;
+const MAX_CANVAS_WIDTH = 2048;
+const AMBIENT_FRAME_MS = 1000 / 45;
+const ACTIVE_FRAME_MS = 1000 / 60;
 /**
  * Observers report again when visibility falls below 1%, so a plate scrolled until its edge only
  * touches the viewport (still `isIntersecting`, ratio 0) stops its loops instead of running on.
@@ -293,9 +305,10 @@ export function HeroPlate({
     // Animate only while visible and allowed; otherwise draw on demand.
     let raf = 0;
     let visible = true;
-    // Where the GPU cannot hold ~30fps each ambient frame is a long task, so the plate settles
-    // on a still frame and only animates for requests the user starts.
-    const governor = createFrameGovernor();
+    let lastDraw = 0;
+    // Where the GPU cannot hold the paced frame budget each ambient frame is a long task, so the
+    // plate settles on a still frame and only animates for requests the user starts.
+    const governor = createFrameGovernor({ budgetMs: 42 });
     const ambientAllowed = () => {
       const { reducedMotion: still, fixedTime: fixed } = live.current;
       return !still && fixed === null && !governor.slow;
@@ -305,26 +318,43 @@ export function HeroPlate({
       visible &&
       !document.hidden &&
       (ambientAllowed() || live.current.state.mode === "request");
+    const syncLive = () => {
+      const frameEl = frameRef.current;
+      if (!frameEl) return;
+      const { reducedMotion: still, fixedTime: fixed } = live.current;
+      frameEl.dataset.live = String(visible && !document.hidden && !still && fixed === null);
+    };
     const tick = (now: number) => {
       raf = 0;
+      const isRequest = live.current.state.mode === "request";
+      const minGap = isRequest ? ACTIVE_FRAME_MS : AMBIENT_FRAME_MS;
+      if (live.current.fixedTime === null && lastDraw > 0 && now - lastDraw < minGap) {
+        if (animating()) raf = requestAnimationFrame(tick);
+        return;
+      }
+      lastDraw = now;
       drawRef.current(now);
-      if (ambientAllowed() && live.current.state.mode !== "request" && governor.record(now)) {
+      if (ambientAllowed() && !isRequest && governor.record(now)) {
         canvas.dataset.ambient = "paused-slow";
-        console.info("Hero plate: frames are slower than 30fps, ambient motion paused");
+        console.info("Hero plate: frames are slower than target, ambient motion paused");
       }
       if (animating()) raf = requestAnimationFrame(tick);
       else governor.reset();
     };
     const kick = () => {
-      if (!raf) raf = requestAnimationFrame(tick);
+      syncLive();
+      if (!raf && animating()) raf = requestAnimationFrame(tick);
+      else if (uploaded && visible && !document.hidden) drawRef.current(performance.now());
     };
     const intersection = new IntersectionObserver(([entry]) => {
       // Edge contact alone reports isIntersecting while no pixel of the canvas is on screen.
       visible = entry.isIntersecting && entry.intersectionRatio > 0;
+      syncLive();
       if (visible) kick();
     }, EDGE_THRESHOLDS);
     intersection.observe(canvas);
     document.addEventListener("visibilitychange", kick);
+    syncLive();
     (canvas as HTMLCanvasElement & { __kick?: () => void }).__kick = kick;
 
     return () => {
@@ -459,14 +489,14 @@ export function HeroPlate({
   const failedId = state.failed;
 
   return (
-    <div ref={frameRef} className="hero-plate">
+    <div ref={frameRef} className="hero-plate" data-live="true">
       <div ref={stageRef} className="hero-plate-stage">
         <img
           ref={imageRef}
           className="hero-plate-art"
           src={`/hero/plate-${theme}.webp`}
           srcSet={`/hero/plate-${theme}-960.webp 960w, /hero/plate-${theme}.webp 1672w`}
-          sizes="(max-width: 900px) 165vw, 112vw"
+          sizes="(max-width: 720px) 100vw, 1672px"
           alt=""
           width={PLATE_W}
           height={PLATE_H}
@@ -481,6 +511,19 @@ export function HeroPlate({
           }}
         />
         <canvas ref={canvasRef} className="hero-plate-canvas" aria-hidden="true" />
+        <div className="hero-plate-lamps" aria-hidden="true">
+          {HERO_LAMPS.map((lamp) => (
+            <span
+              key={lamp.id}
+              className="hero-plate-lamp"
+              style={{
+                ...platePercent(PLATE_MODULES[lamp.id]),
+                animationDuration: `${lamp.duration}s`,
+                animationDelay: `-${lamp.delay}s`,
+              }}
+            />
+          ))}
+        </div>
         <svg
           className="hero-plate-routes"
           viewBox={`0 0 ${PLATE_W} ${PLATE_H}`}

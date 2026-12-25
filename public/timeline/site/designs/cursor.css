@@ -4,55 +4,55 @@
    Two layers per stage: a calm readable "surface" and an aria-hidden "lens" copy that is masked
    by a radial gradient at --x/--y/--r. The light itself is a fixed glow + ring moved by transform. */
 html[data-design="cursor"] {
-  --lt-bg: #0b0a0f;
-  --lt-bg-2: #14111a;
-  --lt-surface: #1b1720;
-  --lt-text: #f6f0e4;
-  --lt-muted: #b9af9e;
-  --lt-line: rgba(255, 226, 170, 0.15);
-  --lt-accent: #ffc775;
-  --lt-accent-ink: #ffd9a1;
-  --lt-on-accent: #1c1305;
+  --lt-bg: #07080d;
+  --lt-bg-2: #0c0e13;
+  --lt-surface: #111516;
+  --lt-text: #f4f1ea;
+  --lt-muted: #a9aba2;
+  --lt-line: rgba(244, 241, 234, 0.12);
+  --lt-accent: #f2a93b;
+  --lt-accent-ink: #ffc163;
+  --lt-on-accent: #1a1206;
   --lt-font:
-    "Geist", "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --lt-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --lt-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --lt-radius: 16px;
   --lt-shadow: 0 26px 70px -30px rgba(0, 0, 0, 0.85);
-  --cu-quiet: #a39a89; /* surface text: 6.5:1 on bg */
-  --cu-title: #ddd4c3; /* surface titles */
-  --cu-bright: #fff6e4; /* lens text */
-  --cu-tile: rgba(255, 238, 205, 0.04);
-  --cu-tile-lit: #2a2128;
-  --cu-tile-lit-line: rgba(255, 199, 117, 0.42);
-  --cu-glow: rgba(255, 189, 96, 0.2);
-  --cu-ring: rgba(255, 208, 140, 0.3);
+  --cu-quiet: #9d9f96;
+  --cu-title: #e3dfd5;
+  --cu-bright: #f4f1ea;
+  --cu-tile: rgba(242, 169, 59, 0.04);
+  --cu-tile-lit: #1f1b14;
+  --cu-tile-lit-line: rgba(242, 169, 59, 0.42);
+  --cu-glow: rgba(242, 169, 59, 0.18);
+  --cu-ring: rgba(242, 169, 59, 0.28);
   --cu-s1: 0.5;
 }
 html[data-design="cursor"][data-theme="light"] {
-  --lt-bg: #f4eee1;
-  --lt-bg-2: #ebe3d2;
-  --lt-surface: #fffaf0;
-  --lt-text: #1e1812;
-  --lt-muted: #5b5144;
-  --lt-line: rgba(70, 45, 20, 0.17);
-  --lt-accent: #a84b05;
-  --lt-accent-ink: #8c3e04;
-  --lt-on-accent: #fff;
-  --lt-shadow: 0 20px 50px -26px rgba(70, 45, 20, 0.4);
-  --cu-quiet: #6c6252;
-  --cu-title: #3c342a;
-  --cu-bright: #1a140d;
-  --cu-tile: rgba(90, 60, 25, 0.035);
-  --cu-tile-lit: #fffdf7;
-  --cu-tile-lit-line: rgba(168, 75, 5, 0.35);
+  --lt-bg: #f5f0e6;
+  --lt-bg-2: #ece5d8;
+  --lt-surface: #fffdf9;
+  --lt-text: #1c1917;
+  --lt-muted: #4a463f;
+  --lt-line: rgba(68, 64, 60, 0.14);
+  --lt-accent: #9a4a06;
+  --lt-accent-ink: #b45309;
+  --lt-on-accent: #ffffff;
+  --lt-shadow: 0 20px 50px -26px rgba(68, 64, 60, 0.28);
+  --cu-quiet: #6f685f;
+  --cu-title: #292524;
+  --cu-bright: #1c1917;
+  --cu-tile: rgba(154, 74, 6, 0.035);
+  --cu-tile-lit: #fffdf9;
+  --cu-tile-lit-line: rgba(154, 74, 6, 0.35);
   --cu-glow: rgba(255, 250, 235, 0.85);
-  --cu-ring: rgba(120, 78, 30, 0.5);
+  --cu-ring: rgba(154, 74, 6, 0.35);
   --cu-s1: 0.93;
 }
 html[data-design="cursor"] body {
   background:
-    radial-gradient(900px 600px at 12% -8%, rgba(120, 84, 200, 0.16), transparent 70%),
-    radial-gradient(1100px 700px at 100% 105%, rgba(255, 150, 60, 0.09), transparent 70%),
+    radial-gradient(900px 600px at 12% -8%, rgba(242, 169, 59, 0.1), transparent 70%),
+    radial-gradient(1100px 700px at 100% 105%, rgba(201, 130, 30, 0.08), transparent 70%),
     linear-gradient(180deg, var(--lt-bg), var(--lt-bg-2) 60%, var(--lt-bg));
   background-attachment: fixed;
 }

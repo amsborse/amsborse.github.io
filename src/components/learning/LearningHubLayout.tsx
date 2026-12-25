@@ -8,16 +8,16 @@ type BlobVariant = "indigo" | "blue" | "purple";
 
 const BLOB_CLASSES: Record<BlobVariant, { top: string; bottom: string }> = {
   indigo: {
-    top: "from-amber-500/[0.06]",
-    bottom: "from-emerald-700/[0.05]",
+    top: "bg-[radial-gradient(closest-side,rgba(242,169,59,0.06),transparent_72%)]",
+    bottom: "bg-[radial-gradient(closest-side,rgba(16,185,129,0.05),transparent_72%)]",
   },
   blue: {
-    top: "from-blue-500/10",
-    bottom: "from-teal-500/10",
+    top: "bg-[radial-gradient(closest-side,rgba(59,130,246,0.09),transparent_72%)]",
+    bottom: "bg-[radial-gradient(closest-side,rgba(20,184,166,0.09),transparent_72%)]",
   },
   purple: {
-    top: "from-amber-500/[0.06]",
-    bottom: "from-emerald-700/[0.05]",
+    top: "bg-[radial-gradient(closest-side,rgba(242,169,59,0.06),transparent_72%)]",
+    bottom: "bg-[radial-gradient(closest-side,rgba(16,185,129,0.05),transparent_72%)]",
   },
 };
 
@@ -54,10 +54,10 @@ export function LearningHubLayout({
 
       <div className={`hub-page${seo.path === "/learning" ? " learning-page page-depth" : ""}`}>
         <div
-          className={`absolute top-[-10%] left-[-15%] w-[60vw] h-[60vw] rounded-full bg-gradient-to-tr ${blobs.top} to-transparent blur-[120px] pointer-events-none`}
+          className={`absolute top-[-10%] left-[-15%] w-[60vw] h-[60vw] rounded-full ${blobs.top} pointer-events-none`}
         />
         <div
-          className={`absolute bottom-[-10%] right-[-15%] w-[50vw] h-[50vw] rounded-full bg-gradient-to-bl ${blobs.bottom} to-transparent blur-[100px] pointer-events-none`}
+          className={`absolute bottom-[-10%] right-[-15%] w-[50vw] h-[50vw] rounded-full ${blobs.bottom} pointer-events-none`}
         />
 
         <div className={HUB_PAGE_CONTAINER}>

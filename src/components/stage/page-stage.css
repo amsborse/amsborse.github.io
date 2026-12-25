@@ -6,8 +6,6 @@
  */
 .page-stage {
   --stage-w: min(80rem, 100vw);
-  --lean-x: 0;
-  --lean-y: 0;
   --glow-x: 72%;
   --glow-y: 50%;
   position: relative;
@@ -49,7 +47,7 @@
   right: 0;
   width: min(100%, 62rem);
   aspect-ratio: 1672 / 941;
-  transform: translate3d(calc(var(--lean-x) * -7px), calc(-50% + var(--lean-y) * -5px), 0);
+  transform: translate3d(0, -50%, 0);
   -webkit-mask-image:
     linear-gradient(90deg, transparent 2%, #000 34%, #000 86%, transparent 99%),
     linear-gradient(180deg, transparent 1%, #000 20%, #000 80%, transparent 99%);
@@ -81,7 +79,6 @@
   );
   mix-blend-mode: screen;
   opacity: 0.55;
-  transform: translate3d(calc(var(--lean-x) * -6px), calc(var(--lean-y) * -4px), 0);
 }
 .page-stage__mist {
   position: absolute;
@@ -91,15 +88,20 @@
   height: 22%;
   background: radial-gradient(
     50% 50% at 50% 50%,
-    color-mix(in srgb, var(--color-ink) 9%, transparent),
-    transparent
+    color-mix(in srgb, var(--color-ink) 8%, transparent) 0%,
+    color-mix(in srgb, var(--color-ink) 3%, transparent) 48%,
+    transparent 78%
   );
-  filter: blur(18px);
-  opacity: 0.5;
+  opacity: 0.55;
 }
 [data-theme="light"] .page-stage__mist {
-  background: radial-gradient(50% 50% at 50% 50%, rgba(255, 252, 244, 0.85), transparent);
-  opacity: 0.7;
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(255, 252, 244, 0.7) 0%,
+    rgba(255, 252, 244, 0.25) 48%,
+    transparent 78%
+  );
+  opacity: 0.72;
 }
 [data-theme="light"] .page-stage__glow {
   mix-blend-mode: soft-light;

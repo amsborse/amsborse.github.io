@@ -4,7 +4,6 @@ import react from "@vitejs/plugin-react";
 import type { Plugin } from "vite";
 import { defineConfig, loadEnv } from "vite";
 import { experimentsDevPlugin } from "./scripts/vite-plugin-experiments-dev.ts";
-import { flashcardsApiPlugin } from "./scripts/vite-plugin-flashcards-api.ts";
 
 /**
  * GitHub Pages: strip `crossorigin` from emitted `<script type="module">` / `<link rel="stylesheet">`
@@ -49,13 +48,7 @@ export default defineConfig(({ mode }) => ({
     port: 1111,
     strictPort: true,
   },
-  plugins: [
-    react(),
-    tailwindcss(),
-    stripHtmlCrossorigin(),
-    flashcardsApiPlugin(),
-    experimentsDevPlugin(),
-  ],
+  plugins: [react(), tailwindcss(), stripHtmlCrossorigin(), experimentsDevPlugin()],
   resolve: {
     alias: { "@": path.resolve(__dirname, "src") },
   },
@@ -75,9 +68,6 @@ export default defineConfig(({ mode }) => ({
           }
           if (id.includes("node_modules/framer-motion")) {
             return "motion";
-          }
-          if (id.includes("node_modules/lenis")) {
-            return "lenis";
           }
           if (
             id.includes("node_modules/react-router") ||

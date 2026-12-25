@@ -34,6 +34,18 @@ export function ContactChapter() {
             </li>
           ))}
           <li>
+            <Link to="/connect" className="chapter-link">
+              Book a 1:1
+              <span aria-hidden="true">→</span>
+            </Link>
+          </li>
+          <li>
+            <Link to="/timeline" className="chapter-link">
+              Life timeline
+              <span aria-hidden="true">→</span>
+            </Link>
+          </li>
+          <li>
             <Link to="/about" className="chapter-link">
               About me
               <span aria-hidden="true">→</span>

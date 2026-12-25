@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { ProjectChapterReveal } from "@/components/projects/ProjectChapterReveal";
-import { SutraHero } from "@/components/sutra/SutraHero";
 import { showcase } from "@/data";
 import { useTheme } from "@/theme/ThemeProvider";
 import "@/components/projects/projects.css";
@@ -8,9 +7,11 @@ import "@/components/projects/projects.css";
 function ShowcaseImage({
   image,
   className = "",
+  index = 0,
 }: {
   image: (typeof showcase)[number]["images"][number];
   className?: string;
+  index?: number;
 }) {
   const { theme } = useTheme();
   const src = theme === "light" && image.lightSrc ? image.lightSrc : image.src;
@@ -27,6 +28,11 @@ function ShowcaseImage({
         height={image.height}
         loading="lazy"
         decoding="async"
+      />
+      <span
+        className="showcase-plate__shimmer"
+        style={{ animationDelay: `-${index * 1.4}s` }}
+        aria-hidden="true"
       />
     </div>
   );
@@ -54,28 +60,22 @@ function ShowcaseChapter({
   project: (typeof showcase)[number];
   index: number;
 }) {
-  const isSutra = project.id === "sutra";
+  const isFeatured = project.id === "sutra";
   const image = project.images[0];
-  const rest = project.images.slice(1);
 
   return (
     <ProjectChapterReveal
-      className={`showcase-chapter${isSutra ? " showcase-chapter--sutra" : ""}`}
+      className={`showcase-chapter${isFeatured ? " showcase-chapter--featured" : ""}`}
     >
-      {isSutra ? (
-        <div className="showcase-chapter__sutra-visual">
-          <SutraHero />
-          <div className="showcase-chapter__image-pair">
-            {rest.map((item) => (
-              <ShowcaseImage key={item.src} image={item} />
-            ))}
-          </div>
-        </div>
-      ) : (
-        <div className={`showcase-chapter__visual showcase-chapter__visual--${index % 3}`}>
-          <ShowcaseImage image={image} />
-        </div>
-      )}
+      <div
+        className={
+          isFeatured
+            ? "showcase-chapter__featured-visual"
+            : `showcase-chapter__visual showcase-chapter__visual--${index % 3}`
+        }
+      >
+        <ShowcaseImage image={image} index={index} />
+      </div>
 
       <article className="showcase-chapter__copy">
         <div className="showcase-chapter__heading">

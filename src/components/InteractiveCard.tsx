@@ -40,7 +40,7 @@ const SHELL_DENSITY: Record<
     border: "border-[var(--hub-card-border)] hover:border-[var(--hub-card-border-hover)]",
   },
   quad: {
-    height: "",
+    height: "min-h-[252px]",
     radius: "rounded-[20px]",
     shadow: "shadow-[0_8px_32px_rgba(0,0,0,0.12)]",
     hoverShadow: "hover:shadow-[0_24px_64px_rgba(0,0,0,0.16),0_0_0_1px_rgba(217,150,60,0.16)]",
@@ -75,10 +75,10 @@ export function InteractiveCardShell({
 
   const variantClass =
     viewStyle === "nodes"
-      ? "backdrop-blur-2xl bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-2 shadow-lg hover:border-[var(--color-accent)] transition-all duration-300"
+      ? "bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-2 shadow-[var(--shadow-card)] hover:border-[var(--color-accent)] hover:shadow-[var(--shadow-card-hover)] transition-[border-color,box-shadow] duration-200"
       : viewStyle === "weave"
-        ? "bg-[var(--color-surface)] backdrop-blur-xl border border-dashed border-[var(--color-border-strong)] rounded-2xl hover:border-[var(--color-accent)] shadow-lg"
-        : `backdrop-blur-2xl bg-white/[0.12] dark:bg-black/60 border border-white/10 ${densityStyles.radius} ${densityStyles.shadow} ${densityStyles.hoverShadow}`;
+        ? "bg-[var(--color-surface-mid)] border border-dashed border-[var(--color-border-strong)] rounded-2xl hover:border-[var(--color-accent)] shadow-[var(--shadow-card)] transition-[border-color,box-shadow] duration-200"
+        : `bg-[var(--color-surface)] border border-[var(--hub-card-border)] ${densityStyles.radius} ${densityStyles.shadow} ${densityStyles.hoverShadow}`;
 
   const card = (
     <div
@@ -160,23 +160,23 @@ export function InteractiveCardSplit({
   density?: "default" | "quad";
 }) {
   const pad = density === "quad" ? "p-6 pt-7" : "p-5 pr-3";
-  const leftHover = density === "quad" ? "group-hover:w-[58%]" : "group-hover:w-[60%]";
-  const portalHover = density === "quad" ? "group-hover:w-[42%]" : "group-hover:w-[40%]";
 
   return (
-    <div className="h-full flex relative z-10 select-none items-stretch overflow-hidden">
-      <div
-        className={`w-full shrink-0 ${leftHover} transition-all duration-500 ease-out flex flex-col justify-between h-full ${pad}`}
-      >
+    <div className="relative h-full w-full select-none overflow-hidden">
+      <div className={`relative z-10 flex h-full w-full flex-col justify-between ${pad}`}>
         {left}
       </div>
       {portal ? (
         <div
-          className={`w-0 ${portalHover} opacity-0 group-hover:opacity-100 transition-all duration-500 ease-out h-full relative border-l border-[var(--color-border)] flex items-center justify-center bg-[var(--color-surface-wash)] overflow-hidden shrink-0`}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 z-0 flex w-[46%] translate-x-3 scale-95 items-center justify-center opacity-0 transition-[opacity,transform] duration-300 ease-out group-hover:translate-x-0 group-hover:scale-100 group-hover:opacity-85 motion-reduce:transition-none"
+          style={{
+            maskImage: "linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.45) 38%, #000 78%)",
+            WebkitMaskImage:
+              "linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.45) 38%, #000 78%)",
+          }}
         >
-          <div className="w-full h-full transform scale-90 group-hover:scale-100 transition-transform duration-500 ease-out flex items-center justify-center">
-            {portal}
-          </div>
+          <div className="flex h-full w-full items-center justify-center">{portal}</div>
         </div>
       ) : null}
     </div>

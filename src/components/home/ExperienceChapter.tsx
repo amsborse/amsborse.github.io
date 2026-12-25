@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { experience } from "@/data";
 import { ChapterHeading } from "./ChapterHeading";
 import { splitExperienceSummary } from "@/components/experience/experience-summary";
+import { CompanyLogo } from "@/components/experience/CompanyLogo";
 
 const majorIds = ["microsoft", "amazon"];
 const stops = experience.filter((entry) => majorIds.includes(entry.id));
@@ -37,8 +38,11 @@ export function ExperienceChapter() {
                 <span aria-hidden="true"> · </span>
                 {entry.location}
               </p>
-              <h3 className="path__role">
-                {entry.title}, <span className="path__company">{entry.company}</span>
+              <h3 className="path__role flex items-center gap-3">
+                <CompanyLogo companyId={entry.id} size="sm" />
+                <span>
+                  {entry.title}, <span className="path__company">{entry.company}</span>
+                </span>
               </h3>
               <p className="path__lead">{lead}.</p>
               {entry.achievements[0] ? (

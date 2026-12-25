@@ -59,11 +59,11 @@ export const facets: readonly Facet[] = [
     cta: "See the work",
   },
   {
-    id: "learner",
-    label: "Learner",
-    title: "Always a student",
-    body: "Learning about technology, spirituality, relationships and myself — from algorithms and system design to Sanskrit.",
-    to: "/learning",
-    cta: "Learning",
+    id: "timeline",
+    label: "Journey",
+    title: "Across cities and craft",
+    body: "An interactive map and life timeline connecting education, engineering roles, and milestones.",
+    to: "/timeline",
+    cta: "Life timeline",
   },
 ];

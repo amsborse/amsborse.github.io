@@ -77,20 +77,7 @@
       "notes": "articleOrder slugs"
     },
     { "id": "data:paths", "type": "data", "file": "src/data/paths.ts", "notes": "UI edit hints" },
-    {
-      "id": "data:algorithm-categories",
-      "type": "data",
-      "file": "src/data/algorithmCategories.ts"
-    },
-    { "id": "data:coding-patterns", "type": "data", "file": "src/data/codingPatterns.ts" },
-    {
-      "id": "data:coding-pattern-topics",
-      "type": "data",
-      "file": "src/data/codingPatternTopics.tsx"
-    },
     { "id": "data:algorithms-info", "type": "data", "file": "src/data/algorithmsInfo.ts" },
-    { "id": "data:flashcards", "type": "data", "file": "src/data/flashcards.json" },
-    { "id": "data:flashcard-decks", "type": "data", "file": "src/data/flashcardDecks.ts" },
 
     {
       "id": "util:markdown",
@@ -110,11 +97,6 @@
       "file": "src/utils/loadArticles.ts",
       "notes": "Lazy markdown glob"
     },
-    {
-      "id": "util:sliding-window-steps",
-      "type": "util",
-      "file": "src/utils/slidingWindowSteps.ts"
-    },
 
     {
       "id": "component:interactive-card",
@@ -133,9 +115,9 @@
       "file": "src/components/learning/LearningHubLayout.tsx"
     },
     {
-      "id": "component:learning-sandbox-layout",
+      "id": "component:company-logo",
       "type": "component",
-      "file": "src/components/learning/LearningSandboxLayout.tsx"
+      "file": "src/components/experience/CompanyLogo.tsx"
     },
     { "id": "component:seo", "type": "component", "file": "src/components/Seo.tsx" },
     {
@@ -191,10 +173,22 @@
       "file": "src/pages/Projects.tsx"
     },
     {
+      "id": "route:/connect",
+      "type": "route",
+      "path": "/connect",
+      "file": "src/pages/Sessions.tsx"
+    },
+    {
       "id": "route:/sessions",
       "type": "route",
       "path": "/sessions",
-      "file": "src/pages/Sessions.tsx"
+      "notes": "Redirect → /connect"
+    },
+    {
+      "id": "route:/timeline",
+      "type": "route",
+      "path": "/timeline",
+      "file": "src/pages/Timeline.tsx"
     },
     {
       "id": "route:/arsenal/writing",
@@ -283,102 +277,6 @@
       "notes": "Redirect → /arsenal/algorithm"
     },
     {
-      "id": "route:/learning",
-      "type": "route",
-      "path": "/learning",
-      "file": "src/pages/Learning.tsx"
-    },
-    {
-      "id": "route:/learning/coding-patterns",
-      "type": "route",
-      "path": "/learning/coding-patterns",
-      "file": "src/pages/CodingPatterns.tsx"
-    },
-    {
-      "id": "route:/learning/coding-patterns/sliding-window",
-      "type": "route",
-      "path": "/learning/coding-patterns/sliding-window",
-      "file": "src/pages/learning-algorithms/SlidingWindow.tsx"
-    },
-    {
-      "id": "route:/learning/algorithm",
-      "type": "route",
-      "path": "/learning/algorithm",
-      "file": "src/pages/LearningAlgorithmHub.tsx"
-    },
-    {
-      "id": "route:/learning/algorithm/search",
-      "type": "route",
-      "path": "/learning/algorithm/search",
-      "file": "src/pages/learning-algorithms/AlgorithmSearch.tsx"
-    },
-    {
-      "id": "route:/learning/algorithm/graph",
-      "type": "route",
-      "path": "/learning/algorithm/graph",
-      "file": "src/pages/learning-algorithms/AlgorithmGraph.tsx"
-    },
-    {
-      "id": "route:/learning/algorithm/dp",
-      "type": "route",
-      "path": "/learning/algorithm/dp",
-      "file": "src/pages/learning-algorithms/AlgorithmDP.tsx"
-    },
-    {
-      "id": "route:/learning/algorithm/greedy",
-      "type": "route",
-      "path": "/learning/algorithm/greedy",
-      "file": "src/pages/learning-algorithms/AlgorithmGreedy.tsx"
-    },
-    {
-      "id": "route:/learning/algorithm/trees",
-      "type": "route",
-      "path": "/learning/algorithm/trees",
-      "file": "src/pages/learning-algorithms/AlgorithmTrees.tsx"
-    },
-    {
-      "id": "route:/learning/system-design-concepts",
-      "type": "route",
-      "path": "/learning/system-design-concepts",
-      "file": "src/pages/learning-algorithms/SystemDesignConcepts.tsx"
-    },
-    {
-      "id": "route:/learning/system-design-concepts/consistency",
-      "type": "route",
-      "path": "/learning/system-design-concepts/consistency",
-      "file": "src/pages/learning-algorithms/ConsistencyModels.tsx"
-    },
-    {
-      "id": "route:/learning/system-design-concepts/load-balancing",
-      "type": "route",
-      "path": "/learning/system-design-concepts/load-balancing",
-      "file": "src/pages/learning-algorithms/LoadBalancing.tsx"
-    },
-    {
-      "id": "route:/learning/system-design-concepts/caching",
-      "type": "route",
-      "path": "/learning/system-design-concepts/caching",
-      "file": "src/pages/learning-algorithms/CachingStrategies.tsx"
-    },
-    {
-      "id": "route:/learning/system-design-concepts/database-sharding",
-      "type": "route",
-      "path": "/learning/system-design-concepts/database-sharding",
-      "file": "src/pages/learning-algorithms/DatabaseSharding.tsx"
-    },
-    {
-      "id": "route:/learning/system-design-concepts/cdn",
-      "type": "route",
-      "path": "/learning/system-design-concepts/cdn",
-      "file": "src/pages/learning-algorithms/ContentDeliveryNetwork.tsx"
-    },
-    {
-      "id": "route:/learning/flashcards/:deckId",
-      "type": "route",
-      "path": "/learning/flashcards/:deckId",
-      "file": "src/pages/FlashcardsDeck.tsx"
-    },
-    {
       "id": "route:/contact",
       "type": "route",
       "path": "/contact",
@@ -454,6 +352,11 @@
       "id": "component:page-stage",
       "type": "component",
       "file": "src/components/stage/PageStage.tsx"
+    },
+    {
+      "id": "component:plate-ambient-layer",
+      "type": "component",
+      "file": "src/components/stage/PlateAmbientLayer.tsx"
     }
   ],
   "edges": [
@@ -485,33 +388,9 @@
     { "from": "route:/arsenal/future-projects", "to": "data:future-projects", "rel": "reads" },
     { "from": "route:/resume", "to": "data:resume", "rel": "reads" },
 
-    { "from": "route:/learning", "to": "component:learning-hub-layout", "rel": "uses" },
-    { "from": "route:/learning", "to": "component:learning-interactive-card", "rel": "uses" },
-    { "from": "route:/learning", "to": "data:flashcard-decks", "rel": "reads" },
-    { "from": "route:/learning", "to": "data:flashcards", "rel": "reads" },
-    {
-      "from": "route:/learning/coding-patterns",
-      "to": "data:coding-pattern-topics",
-      "rel": "reads"
-    },
-    {
-      "from": "route:/learning/coding-patterns",
-      "to": "component:learning-hub-layout",
-      "rel": "uses"
-    },
-    {
-      "from": "route:/learning/coding-patterns/sliding-window",
-      "to": "util:sliding-window-steps",
-      "rel": "uses"
-    },
-    { "from": "route:/learning/algorithm", "to": "data:algorithm-categories", "rel": "reads" },
-    {
-      "from": "route:/learning/system-design-concepts",
-      "to": "component:learning-hub-layout",
-      "rel": "uses"
-    },
     { "from": "route:/arsenal/algorithm", "to": "data:algorithms-info", "rel": "reads" },
     { "from": "component:anomaly-matrix", "to": "component:god-sphere", "rel": "uses" },
+    { "from": "component:experience-timeline", "to": "component:company-logo", "rel": "uses" },
 
     { "from": "util:load-articles", "to": "data:articles", "rel": "reads" },
     { "from": "util:load-articles", "to": "util:markdown", "rel": "depends_on" },
@@ -524,31 +403,7 @@
     },
     { "from": "component:project-card", "to": "component:interactive-card", "rel": "uses" },
 
-    { "from": "route:/learning", "to": "domain:learning", "rel": "part_of" },
-    { "from": "route:/learning/coding-patterns", "to": "domain:learning", "rel": "part_of" },
-    {
-      "from": "route:/learning/coding-patterns/sliding-window",
-      "to": "domain:learning",
-      "rel": "part_of"
-    },
-    { "from": "route:/learning/algorithm", "to": "domain:learning", "rel": "part_of" },
-    { "from": "route:/learning/system-design-concepts", "to": "domain:learning", "rel": "part_of" },
-    {
-      "from": "route:/learning/flashcards/:deckId",
-      "to": "domain:learning",
-      "rel": "part_of"
-    },
-    {
-      "from": "route:/learning/flashcards/:deckId",
-      "to": "data:flashcards",
-      "rel": "reads"
-    },
-    {
-      "from": "route:/learning/flashcards/:deckId",
-      "to": "data:flashcard-decks",
-      "rel": "reads"
-    },
-    { "from": "route:/arsenal/algorithm", "to": "domain:learning", "rel": "part_of" },
+    { "from": "route:/arsenal/algorithm", "to": "domain:visual", "rel": "part_of" },
     { "from": "route:/arsenal/writing", "to": "domain:writing", "rel": "part_of" },
     { "from": "route:/resume", "to": "domain:resume", "rel": "part_of" },
 
@@ -562,8 +417,10 @@
     { "from": "route:/about", "to": "component:page-stage", "rel": "uses" },
     { "from": "route:/experience", "to": "component:page-stage", "rel": "uses" },
     { "from": "route:/projects", "to": "component:page-stage", "rel": "uses" },
-    { "from": "route:/sessions", "to": "component:seo", "rel": "uses" },
-    { "from": "route:/sessions", "to": "domain:portfolio", "rel": "part_of" },
+    { "from": "route:/connect", "to": "component:seo", "rel": "uses" },
+    { "from": "route:/connect", "to": "domain:portfolio", "rel": "part_of" },
+    { "from": "route:/timeline", "to": "component:seo", "rel": "uses" },
+    { "from": "route:/timeline", "to": "domain:portfolio", "rel": "part_of" },
     { "from": "route:/arsenal/writing", "to": "component:page-stage", "rel": "uses" }
   ]
 }

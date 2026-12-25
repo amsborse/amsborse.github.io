@@ -2,6 +2,7 @@ import { useId, useRef, useState, type ReactNode } from "react";
 import { motion, useInView, useReducedMotion, useScroll } from "framer-motion";
 import type { ExperienceEntry } from "@/data";
 import { splitExperienceSummary } from "./experience-summary";
+import { CompanyLogo } from "./CompanyLogo";
 import "./experience-timeline.css";
 
 type ExperienceTimelineProps = { entries: ExperienceEntry[] };
@@ -57,9 +58,12 @@ function TimelineStop({ entry }: { entry: ExperienceEntry }) {
       </span>
       <article className="experience-stop__content">
         <header className="experience-stop__header">
-          <div>
-            <h3 className="experience-stop__title">{entry.title}</h3>
-            <p className="experience-stop__company">{entry.company}</p>
+          <div className="flex items-start gap-3.5">
+            <CompanyLogo companyId={entry.id} />
+            <div>
+              <h3 className="experience-stop__title">{entry.title}</h3>
+              <p className="experience-stop__company">{entry.company}</p>
+            </div>
           </div>
           <p className="experience-stop__location">{entry.location}</p>
         </header>

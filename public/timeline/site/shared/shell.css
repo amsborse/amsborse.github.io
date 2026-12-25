@@ -2,15 +2,15 @@
    Every rule is prefixed lt- so it never touches classic or a design's own classes.
    Designs restyle these by overriding the --lt-* tokens under [data-design="<id>"]. */
 :root {
-  --lt-bg: #0a0b10;
-  --lt-bg-2: #12141c;
-  --lt-surface: #161925;
-  --lt-text: #f3f4f8;
-  --lt-muted: #aeb4c4;
-  --lt-line: rgba(255, 255, 255, 0.12);
-  --lt-accent: #8b5cf6;
-  --lt-accent-ink: #c4b5fd;
-  --lt-on-accent: #fff;
+  --lt-bg: #07080d;
+  --lt-bg-2: #0c0e13;
+  --lt-surface: #111516;
+  --lt-text: #f4f1ea;
+  --lt-muted: #a9aba2;
+  --lt-line: rgba(244, 241, 234, 0.12);
+  --lt-accent: #f2a93b;
+  --lt-accent-ink: #ffc163;
+  --lt-on-accent: #1a1206;
   --lt-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --lt-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --lt-radius: 14px;
@@ -18,15 +18,16 @@
   --lt-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 :root[data-theme="light"] {
-  --lt-bg: #f6f2ea;
-  --lt-bg-2: #ede7dc;
-  --lt-surface: #fffdf8;
-  --lt-text: #1c1915;
-  --lt-muted: #5a5249;
-  --lt-line: rgba(60, 40, 20, 0.14);
-  --lt-accent: #6d28d9;
-  --lt-accent-ink: #5b21b6;
-  --lt-shadow: 0 18px 50px -24px rgba(70, 45, 20, 0.35);
+  --lt-bg: #f5f0e6;
+  --lt-bg-2: #ece5d8;
+  --lt-surface: #fffdf9;
+  --lt-text: #1c1917;
+  --lt-muted: #4a463f;
+  --lt-line: rgba(68, 64, 60, 0.14);
+  --lt-accent: #9a4a06;
+  --lt-accent-ink: #b45309;
+  --lt-on-accent: #ffffff;
+  --lt-shadow: 0 18px 50px -24px rgba(68, 64, 60, 0.25);
 }
 /* Non-classic designs: classic's markup and stylesheet are switched off. */
 html:not([data-design="classic"]) .classic-only {
@@ -87,12 +88,22 @@ html[data-design="classic"] #design-root {
   box-shadow: var(--lt-shadow);
   background: color-mix(in srgb, var(--lt-surface) 94%, transparent);
   backdrop-filter: blur(10px);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 html[data-design="classic"] .lt-dock {
-  --lt-surface: #161925;
+  --lt-surface: #111516;
 }
 html[data-design="classic"][data-theme="light"] .lt-dock {
-  --lt-surface: #fffdf8;
+  --lt-surface: #fffdf9;
+}
+html[data-shell="portfolio"] .map-brand,
+html[data-shell="portfolio"] .gl-brand,
+html[data-shell="portfolio"] .cu-brand {
+  visibility: hidden;
+  pointer-events: none;
 }
 .lt-pick-k {
   color: var(--lt-muted);

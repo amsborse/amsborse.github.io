@@ -47,14 +47,8 @@ describe("project chapters and case files", () => {
     const document = new DOMParser().parseFromString(markup, "text/html");
     const images = Array.from(document.querySelectorAll(".showcase-image img"));
 
-    // As before the revamp: the live Sutra hero stands in for Sutra's first screenshot,
-    // and every other project leads with its first one.
-    expect(images).toHaveLength(
-      showcase.reduce(
-        (count, project) => count + (project.id === "sutra" ? project.images.length - 1 : 1),
-        0
-      )
-    );
+    // Each showcase project displays its own bespoke cinematic plate.
+    expect(images).toHaveLength(showcase.length);
     for (const image of images) {
       expect(image.getAttribute("width")).toBeTruthy();
       expect(image.getAttribute("height")).toBeTruthy();

@@ -47,30 +47,19 @@ test.describe("idle pages draw nothing", () => {
     expect(await requestsPerSecondWhileIdle(page, 1500)).toBeLessThan(5);
   });
 
-  test("a wheel still glides smoothly, then the page goes quiet again", async ({ page }) => {
+  test("a wheel scrolls immediately, then the page stays quiet", async ({ page }) => {
     await countFrameRequests(page);
     await page.goto("/about");
     await page.waitForTimeout(800);
-    // Wheel from the exact centre: the stage plate leans toward an off-centre pointer and eases
-    // back for a second or two, which is pointer motion, not idle drawing.
-    const view = page.viewportSize() ?? { width: 1280, height: 720 };
-    await page.mouse.move(view.width / 2, view.height / 2);
-    const positions: number[] = [];
     await page.mouse.wheel(0, 600);
-    for (let i = 0; i < 12; i++) {
-      await page.waitForTimeout(60);
-      positions.push(await page.evaluate(() => window.scrollY));
-    }
-    // A Lenis glide passes through several in-between positions on its way down.
-    expect(new Set(positions.filter((y) => y > 0)).size).toBeGreaterThanOrEqual(4);
-    expect(positions.at(-1)).toBeGreaterThan(300);
-    await page.waitForTimeout(2000);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(300);
+    await page.waitForTimeout(500);
     expect(await requestsPerSecondWhileIdle(page)).toBeLessThan(5);
   });
 });
 
 test.describe("reduced motion stops looping animations", () => {
-  for (const route of ["/", "/learning"]) {
+  for (const route of ["/", "/experience"]) {
     test(`${route} has no infinite animation running`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(route);

@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { readFlashcardAnimationPriority } from "@/lib/flashcardAnimationPriority";
 
 interface Particle {
   x: number; // relative baseline x coordinate
@@ -228,16 +227,6 @@ export function InteractiveParticles({ intensity = "normal" }: InteractivePartic
         return;
       }
 
-      const { motion: flashcardMotion, focused: flashcardFocused } =
-        readFlashcardAnimationPriority();
-      const throttleBackground = flashcardMotion || flashcardFocused;
-
-      if (throttleBackground && elapsedFrames % 2 !== 0 && !isReducedMotion) {
-        elapsedFrames += 1;
-        requestDraw();
-        return;
-      }
-
       ctx.save();
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -257,7 +246,7 @@ export function InteractiveParticles({ intensity = "normal" }: InteractivePartic
       const easeFactor = Math.pow(rawFactor, 4); // Quartic ease-in curve (extremely slow start, fast finish)
       const attractionStrength = easeFactor * 0.22; // starts at 0.0, reaches 0.22
 
-      const skipPointerPhysics = flashcardMotion || isReducedMotion;
+      const skipPointerPhysics = isReducedMotion;
 
       const renderedParticles = particles.map((p) => {
         if (!isReducedMotion) {

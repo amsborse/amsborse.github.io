@@ -1,5 +1,6 @@
 /** Routes that use a fixed viewport (no page scroll, footer hidden). */
 const IMMERSIVE_PREFIXES = [
+  "/timeline",
   "/arsenal/celestial-grid",
   "/arsenal/particle-core",
   "/arsenal/anomaly-matrix",
@@ -13,7 +14,7 @@ export function isImmersiveSandbox(pathname: string): boolean {
   );
 }
 
-/** Disable Lenis + background particles on heavy or fixed-viewport routes. */
+/** Disable global ambient effects and background particles on heavy or fixed-viewport routes. */
 export function shouldDisableGlobalEffects(pathname: string): boolean {
   return isImmersiveSandbox(pathname) || pathname.startsWith("/arsenal/algorithm");
 }

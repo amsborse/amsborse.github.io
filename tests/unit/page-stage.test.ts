@@ -5,7 +5,6 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import About from "@/pages/About";
 import ExperiencePage from "@/pages/Experience";
-import Learning from "@/pages/Learning";
 import WritingPage from "@/pages/Writing";
 import { about, experience } from "@/data";
 import { PageStage } from "@/components/stage/PageStage";
@@ -33,23 +32,19 @@ describe("cinematic page stages", () => {
     [About, about.pageTitle, "about"],
     [ExperiencePage, "Work history", "experience"],
     [WritingPage, "Essays", "writing"],
-    [Learning, "Learning Lab", "learning"],
   ] as const)("renders %s heading inside its %s stage", (Page, title, motif) => {
     const stage = renderedPage(Page).querySelector(`.page-stage--${motif}`);
     expect(stage?.querySelector("h1")?.textContent).toBe(title);
   });
 
-  it("keeps the original About, Experience, Writing, and Learning copy", () => {
-    const pages = [About, ExperiencePage, WritingPage, Learning].map(
+  it("keeps the original About, Experience, and Writing copy", () => {
+    const pages = [About, ExperiencePage, WritingPage].map(
       (page) => renderedPage(page).textContent ?? ""
     );
     for (const paragraph of about.intro) expect(pages[0]).toContain(paragraph);
     expect(pages[1]).toContain("Roles and selected achievements.");
     expect(pages[1]).toContain("PDF and interactive view");
     expect(pages[2]).toContain("Notes on building systems that hold up");
-    expect(pages[3]).toContain(
-      "Explore complex concepts made tangible through interactive simulations."
-    );
   });
 
   it("renders the static motif and does not import the scene with reduced motion", async () => {

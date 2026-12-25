@@ -7,7 +7,7 @@ describe("home chapters", () => {
       "Introduction",
       "Experience",
       "Projects",
-      "Engineering depth",
+      "Workshop",
       "Writing",
       "Contact",
     ]);

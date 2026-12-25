@@ -1,6 +1,5 @@
 import { Seo } from "@/components/Seo";
 import { SelectedWork } from "@/components/SelectedWork";
-import { Facets } from "@/components/Facets";
 import { experience } from "@/data";
 import { HeroSection } from "@/components/hero/HeroSection";
 import { ChapterRail } from "@/components/home/ChapterRail";
@@ -57,7 +56,6 @@ export default function Home() {
 
         <DepthChapter />
         <WritingChapter />
-        <Facets />
         <ContactChapter />
         <ChapterRail />
       </div>

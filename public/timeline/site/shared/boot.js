@@ -72,7 +72,19 @@
   var root = document.documentElement;
   root.dataset.design = d;
   if (q.get("embed") === "1") root.dataset.embed = "1";
+  if (q.get("shell") === "portfolio") root.dataset.shell = "portfolio";
+  var themeParam = q.get("theme");
+  var portfolioTheme = null;
+  try {
+    portfolioTheme = localStorage.getItem("portfolio-theme");
+  } catch (e) {
+    portfolioTheme = null;
+  }
   root.dataset.theme =
-    get("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    themeParam === "light" || themeParam === "dark"
+      ? themeParam
+      : portfolioTheme === "light" || portfolioTheme === "dark"
+        ? portfolioTheme
+        : get("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   window.LT_DESIGNS = DESIGNS;
 })();

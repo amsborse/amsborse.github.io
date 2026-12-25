@@ -10,7 +10,7 @@ const routes = [
   "/arsenal/writing",
   "/arsenal/writing/designing-for-reliability",
   "/about",
-  "/learning",
+  "/connect",
 ];
 
 for (const viewport of [

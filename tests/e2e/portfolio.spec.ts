@@ -9,26 +9,11 @@ const PAGES = [
   { path: "/about", title: "About", selector: "h1" },
   { path: "/experience", title: "Experience", selector: "h1" },
   { path: "/projects", title: "Projects", selector: "h2" },
+  { path: "/connect", title: "Connect", selector: "h1" },
+  { path: "/timeline", title: "Timeline", selector: "iframe[title='Life Timeline']" },
   { path: "/arsenal/writing", title: "Writing", selector: "h1" },
   { path: "/resume", title: "Resume", selector: ".resume-container" },
   { path: "/about#contact", title: "About Contact", selector: "#contact" },
-  {
-    path: "/learning/algorithm",
-    title: "Algorithm Hub",
-    selector: "h1:has-text('Algorithm Visualizer Hub')",
-  },
-  { path: "/learning", title: "Learning", selector: "h1" },
-  { path: "/learning/coding-patterns", title: "Coding Patterns", selector: "h1" },
-  {
-    path: "/learning/coding-patterns/sliding-window",
-    title: "Sliding Window",
-    selector: "h1",
-  },
-  {
-    path: "/learning/system-design-concepts",
-    title: "System Design Concepts",
-    selector: "h1",
-  },
   { path: "/arsenal/algorithm", title: "Algorithms", selector: "h1" },
 ];
 
@@ -62,6 +47,9 @@ test("Redirects: legacy routes forward to new locations", async ({ page }) => {
 
   await page.goto("/algorithm", { waitUntil: "networkidle" });
   await expect(page).toHaveURL(/\/arsenal\/algorithm/);
+
+  await page.goto("/sessions", { waitUntil: "networkidle" });
+  await expect(page).toHaveURL(/\/connect/);
 });
 
 // =============================================================================
@@ -92,11 +80,8 @@ test("Navigation: 404 page renders for unknown routes", async ({ page }) => {
 // 3. ALGORITHMS PAGE — Core functionality tests
 // =============================================================================
 
-test("Algorithms: sorting sandbox loads from hub", async ({ page }) => {
-  await page.goto("/learning/algorithm", { waitUntil: "networkidle" });
-  await expect(page.locator("h1")).toContainText("Algorithm Visualizer Hub");
-  await page.click('a[href="/arsenal/algorithm"]');
-  await expect(page).toHaveURL(/\/arsenal\/algorithm/);
+test("Algorithms: sorting sandbox loads", async ({ page }) => {
+  await page.goto("/arsenal/algorithm", { waitUntil: "networkidle" });
   await expect(page.locator("h1")).toContainText("Algorithm Visualizer");
 });
 
@@ -206,4 +191,24 @@ test("Performance: Algorithms page lazy loads correctly", async ({ page }) => {
   // Navigate to Algorithms — should lazy load
   await page.goto("/arsenal/algorithm", { waitUntil: "networkidle" });
   await expect(page.locator("h1")).toContainText("Algorithm Visualizer");
+});
+
+test("Projects: hovering Writing and Future Projects keeps card box dimensions identical", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/projects", { waitUntil: "networkidle" });
+
+  for (const label of ["Writing", "Future Projects"]) {
+    const card = page.locator("#arsenal a", { hasText: label }).first();
+    await card.scrollIntoViewIfNeeded();
+    const before = await card.boundingBox();
+    expect(before).not.toBeNull();
+    await card.hover();
+    await page.waitForTimeout(350);
+    const after = await card.boundingBox();
+    expect(after).not.toBeNull();
+    expect(Math.abs(after!.width - before!.width)).toBeLessThan(0.5);
+    expect(Math.abs(after!.height - before!.height)).toBeLessThan(0.5);
+  }
 });

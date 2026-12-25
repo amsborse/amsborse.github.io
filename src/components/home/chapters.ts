@@ -8,7 +8,7 @@ export const homeChapters: readonly HomeChapter[] = [
   { id: "introduction", label: "Introduction" },
   { id: "experience", label: "Experience" },
   { id: "work", label: "Projects" },
-  { id: "depth", label: "Engineering depth" },
+  { id: "workshop", label: "Workshop" },
   { id: "writing", label: "Writing" },
   { id: "contact", label: "Contact" },
 ];

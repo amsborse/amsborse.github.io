@@ -30,10 +30,23 @@ export interface PlateRenderer extends SceneRenderer {
   render(frame: PlateFrame): void;
 }
 
+/**
+ * Tightened waterfall/mist bounds derived from the painted water curtains so shader flow
+ * never spills onto surrounding rock ledges. All other geometry stays identical to HERO_PLATE.
+ */
+const HERO_PLATE_TIGHT = {
+  ...HERO_PLATE,
+  falls: [
+    { x0: 906, y0: 604, x1: 998, y1: 722 },
+    { x0: 1044, y0: 650, x1: 1134, y1: 734 },
+  ],
+  mist: { x0: 902, y0: 710, x1: 1138, y1: 754 },
+};
+
 /** The hero's full fragment shader source, for tests and the package's parity fixture. */
-export const FRAGMENT = buildFragment(HERO_PLATE, { modules: MODULE_COUNT });
+export const FRAGMENT = buildFragment(HERO_PLATE_TIGHT, { modules: MODULE_COUNT });
 
 /** Throws when WebGL is unavailable or the shader fails, so the caller can fall back loudly. */
 export function createPlateRenderer(canvas: HTMLCanvasElement): PlateRenderer {
-  return createSceneRenderer(canvas, HERO_PLATE, { modules: MODULE_COUNT });
+  return createSceneRenderer(canvas, HERO_PLATE_TIGHT, { modules: MODULE_COUNT });
 }

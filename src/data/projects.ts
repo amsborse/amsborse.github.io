@@ -86,4 +86,100 @@ export const projects: Project[] = [
       "Characterized GC behavior under realistic workloads to inform latency and wear trade-offs.",
     links: [{ label: "GitHub", href: "https://github.com/amsborse/Ad-infinitum" }],
   },
+  {
+    id: "domus",
+    title: "Domus",
+    featured: false,
+    category: "product",
+    summary:
+      "Lightweight family hub for shared calendars, time-booking, health & lifestyle trackers, and household lists with role-based permissions.",
+    problem:
+      "Households juggle fragmented calendars, shopping lists, and routines across tools not built for shared privacy.",
+    stack: ["TypeScript", "React", "Permissions", "Local-first"],
+    impact:
+      "Unifies day-to-day family coordination into one calm workspace with clear role boundaries.",
+    links: [{ label: "GitHub", href: "https://github.com/Oblivion-Labs-Dev/Domus" }],
+  },
+  {
+    id: "agent-skills",
+    title: "AgentSkills",
+    featured: false,
+    category: "tooling",
+    summary:
+      "Shared, version-controlled agent skills for Claude Code, Codex, OpenCode, and Cursor — installed and synced from a single source of truth.",
+    problem:
+      "Multi-CLI coding workflows drift quickly when prompts, guardrails, and review skills live separately per tool.",
+    stack: ["JavaScript", "CLI", "Claude Code", "Codex", "Cursor"],
+    impact:
+      "Keeps coding-agent workflows reproducible, audited, and synchronized across every harness.",
+    links: [{ label: "GitHub", href: "https://github.com/amsborse/AgentSkills" }],
+  },
+  {
+    id: "invisible-loops",
+    title: "Invisible Loops",
+    featured: false,
+    category: "product",
+    summary:
+      "An editorial reading platform where concept-heavy essays unfold visually, scene by scene.",
+    problem:
+      "Dense psychological and systems essays often feel like walls of text that flatten pacing and insight.",
+    stack: ["TypeScript", "React", "Editorial Design", "Motion"],
+    impact: "Turns long-form essays into interactive visual narratives with calm reading rhythm.",
+    links: [
+      { label: "Live", href: "https://invisible-loops.vercel.app" },
+      { label: "GitHub", href: "https://github.com/amsborse/InvisibleLoops" },
+    ],
+  },
+  {
+    id: "thought-loop-explorer",
+    title: "Thought Loop Explorer",
+    featured: false,
+    category: "product",
+    summary:
+      "An interactive skill-tree canvas mapping emotions, thought loops, and CBT/ACT patterns.",
+    problem:
+      "Seeing how triggers connect to recurring thoughts and habits is hard inside linear journals.",
+    stack: ["TypeScript", "React Flow", "Data Visualization"],
+    impact: "Makes cognitive patterns inspectable as an interactive node graph.",
+    links: [{ label: "GitHub", href: "https://github.com/amsborse/Thought-Loop-Explorer" }],
+  },
+  {
+    id: "karma-simulator",
+    title: "Karma Simulator",
+    featured: false,
+    category: "product",
+    summary:
+      "A cognitive-signature visualizer that maps behavioral traits as a living identity graph.",
+    problem:
+      "Abstract behavioral frameworks are easier to reflect on when tradeoffs and feedback loops are visible.",
+    stack: ["TypeScript", "Canvas", "Simulation"],
+    impact: "Renders trait relationships dynamically to surface recurring feedback dynamics.",
+    links: [{ label: "GitHub", href: "https://github.com/amsborse/KarmaSimulator" }],
+  },
+  {
+    id: "life-dashboard",
+    title: "Orbit (Life Dashboard)",
+    featured: false,
+    category: "product",
+    summary:
+      "A calm, local-first personal operating system for focus, goals, energy, and reflection.",
+    problem:
+      "Most productivity apps optimize for streak pressure instead of steady clarity and ownership of personal data.",
+    stack: ["TypeScript", "Local-first", "Dashboard"],
+    impact: "Keeps daily priorities and reflection grounded locally with zero cloud lock-in.",
+    links: [{ label: "GitHub", href: "https://github.com/amsborse/Life-Dashboard" }],
+  },
+  {
+    id: "cosmic-ui",
+    title: "Cosmic UI",
+    featured: false,
+    category: "tooling",
+    summary:
+      "Premium interactive UI components designed to feel responsive, tactile, and alive without visual noise.",
+    problem:
+      "Reusable interface primitives often trade physical feel and motion restraint for generic templates.",
+    stack: ["TypeScript", "React", "Motion", "UI Components"],
+    impact: "Provides high-craft interactive patterns reused across personal experiments and apps.",
+    links: [{ label: "GitHub", href: "https://github.com/amsborse/cosmic-ui" }],
+  },
 ];

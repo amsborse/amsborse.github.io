@@ -981,12 +981,11 @@
   left: 0;
   transform-origin: 0 0;
   will-change: transform;
-  /* The plate can sit below the top edge on desktop; its sky fades into the page. */
-  mask-image: linear-gradient(to bottom, transparent 0, #000 9%);
 }
 
 .hero-plate-art,
 .hero-plate-canvas,
+.hero-plate-lamps,
 .hero-plate-routes {
   position: absolute;
   inset: 0;
@@ -995,14 +994,73 @@
   height: 100%;
 }
 
+.hero-plate-lamps {
+  pointer-events: none;
+}
+
+.hero-plate-lamp {
+  position: absolute;
+  width: 3.6%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 224, 152, 0.42),
+    rgba(242, 169, 59, 0.14) 44%,
+    transparent 74%
+  );
+  mix-blend-mode: screen;
+  opacity: 0.18;
+  transform: scale(0.92);
+}
+
+:root[data-theme="light"] .hero-plate-lamp {
+  background: radial-gradient(
+    closest-side,
+    rgba(220, 128, 32, 0.28),
+    rgba(220, 128, 32, 0.08) 46%,
+    transparent 74%
+  );
+  mix-blend-mode: soft-light;
+}
+
+.hero-plate[data-live="true"] .hero-plate-lamp {
+  animation-name: hero-lamp-pulse;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes hero-lamp-pulse {
+  0%,
+  100% {
+    opacity: 0.12;
+    transform: scale(0.88);
+  }
+  42% {
+    opacity: 0.55;
+    transform: scale(1.04);
+  }
+  68% {
+    opacity: 0.34;
+    transform: scale(0.96);
+  }
+}
+
 .hero-plate-art {
   object-fit: fill;
   user-select: none;
 }
 
+/* Once the opaque WebGL canvas paints, drop the hidden image out of the composite stack. */
+.hero-plate-stage:has(.hero-plate-canvas[data-ready="true"]) .hero-plate-art {
+  opacity: 0;
+  pointer-events: none;
+}
+
 .hero-plate-canvas {
   opacity: 0;
-  transition: opacity 600ms ease;
+  transition: opacity 420ms ease;
 }
 
 .hero-plate-canvas[data-ready="true"] {
@@ -1150,7 +1208,13 @@
       color-mix(in srgb, var(--color-bg) 30%, transparent) 42%,
       transparent 54%
     ),
-    linear-gradient(180deg, transparent 72%, var(--color-bg) 100%);
+    linear-gradient(
+      180deg,
+      var(--color-bg) 0%,
+      transparent 10%,
+      transparent 72%,
+      var(--color-bg) 100%
+    );
 }
 
 @keyframes hero-plate-fade {
@@ -1189,7 +1253,13 @@
     transition: none;
   }
 
-  .hero-plate-callout {
-    animation: none;
+  .hero-plate-callout,
+  .hero-plate-lamp,
+  .hero-plate[data-live="true"] .hero-plate-lamp {
+    animation: none !important;
   }
+}
+
+.hero-section[data-hero-fixed="true"] .hero-plate-lamp {
+  animation: none !important;
 }

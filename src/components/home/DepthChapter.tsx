@@ -12,34 +12,12 @@ const stroke = {
   strokeLinecap: "round" as const,
 };
 
-/** Each sketch is the idea of the study in a few hairlines, not decoration. */
+/** Each sketch distills one pillar of the GitHub workshop in a few hairlines. */
 const studies: readonly Study[] = [
   {
-    title: "Algorithms",
-    body: "Sorting, search, graphs, dynamic programming, greedy methods and trees, each with its own interactive sandbox.",
-    to: "/learning/algorithm",
-    sketch: (
-      <>
-        <path {...stroke} d="M10 46V30M22 46V18M34 46V36M46 46V10M58 46V24" />
-        <path {...stroke} className="sketch-accent" d="M6 50h56" />
-      </>
-    ),
-  },
-  {
-    title: "Coding patterns",
-    body: "Problem-solving patterns worked one step at a time, starting with the sliding window.",
-    to: "/learning/coding-patterns",
-    sketch: (
-      <>
-        <path {...stroke} d="M8 30h4M18 30h4M28 30h4M38 30h4M48 30h4M58 30h4" />
-        <rect {...stroke} className="sketch-accent" x="24" y="20" width="22" height="20" rx="3" />
-      </>
-    ),
-  },
-  {
-    title: "System design concepts",
-    body: "Consistency models, load balancing, caching, database sharding and content delivery, as running simulations.",
-    to: "/learning/system-design-concepts",
+    title: "AI Agent Federation",
+    body: "Vishwakarma, Kriya, Viveka, Smriti, Sabha, and AgentSkills — durable multi-agent orchestration, routing, institutional memory, and shared CLI skills.",
+    to: "/connect#systems-workbench",
     sketch: (
       <>
         <circle {...stroke} className="sketch-accent" cx="14" cy="30" r="4" />
@@ -51,8 +29,30 @@ const studies: readonly Study[] = [
     ),
   },
   {
-    title: "Visual labs",
-    body: "Celestial grid, particle core, anomaly matrix, gravity well and quantum mesh: studies in real-time graphics.",
+    title: "Research & Media Engines",
+    body: "Manthan, Katha, and Naad — citation-checked daily chronicles, storytelling and documentary pipelines, and DSP-backed audio intelligence.",
+    to: "/arsenal/writing",
+    sketch: (
+      <>
+        <path {...stroke} d="M14 14h40M14 26h28M14 38h36M14 48h22" />
+        <rect {...stroke} className="sketch-accent" x="46" y="22" width="10" height="10" rx="2" />
+      </>
+    ),
+  },
+  {
+    title: "Products & Systems",
+    body: "Domus, FinanceOS, CareerOS, LeetDesign, and Ad-infinitum — family hubs, explainable finance, simulations, and Linux F2FS kernel research.",
+    to: "/projects",
+    sketch: (
+      <>
+        <path {...stroke} d="M10 46V30M22 46V18M34 46V36M46 46V10M58 46V24" />
+        <path {...stroke} className="sketch-accent" d="M6 50h56" />
+      </>
+    ),
+  },
+  {
+    title: "Interactive Visual Labs",
+    body: "Yantra, Cosmic UI, and Arsenal — real-time WebGL shaders, particle cores, gravity wells, and restrained motion primitives.",
     to: "/projects#arsenal",
     sketch: (
       <>
@@ -64,17 +64,18 @@ const studies: readonly Study[] = [
   },
 ];
 
-/** Engineering depth: the interactive studies that already live under Learning and the labs. */
+/** Across the workshop: the four pillars spanning the full GitHub portfolio. */
 export function DepthChapter() {
   const reduce = useReducedMotion();
   return (
-    <section id="depth" aria-labelledby="depth-title" className="chapter article-shell">
+    <section id="workshop" aria-labelledby="workshop-title" className="chapter article-shell">
       <ChapterHeading
-        id="depth-title"
-        eyebrow="Engineering depth"
-        title="Understanding, built by hand."
+        id="workshop-title"
+        eyebrow="Across the workshop"
+        title="One ecosystem, many instruments."
       >
-        Working models of the ideas underneath the job. Each one runs in the browser.
+        From multi-agent infrastructure and research engines to open-source products and visual labs
+        — every repo feeds into the same craft.
       </ChapterHeading>
 
       <ul className="studies">

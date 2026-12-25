@@ -353,9 +353,9 @@ export default function SessionsPage() {
   return (
     <>
       <Seo
-        title="1:1 Sessions | AI Agent Systems, Interviews & Clarity"
+        title="Connect | 1:1 Sessions, AI Systems & Clarity"
         description="Book free 1:1 sessions with Akshay Borse (Senior AI Engineer at Microsoft, ex-Amazon) on multi-agent AI architecture, senior engineering interviews, or career clarity."
-        path="/sessions"
+        path="/connect"
         image="https://amsborse.com/sessions-assets/hero-prism.jpg"
       />
 

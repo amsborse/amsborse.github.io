@@ -10,6 +10,7 @@
   LT.registry = window.LT_REGISTRY; // defined in boot.js so compare.html can share it
   LT.design = root.dataset.design;
   LT.embed = root.dataset.embed === "1";
+  LT.portfolioShell = root.dataset.shell === "portfolio";
 
   // ---- Small utilities. -------------------------------------------------------------------
   var store = (LT.store = {
@@ -101,6 +102,11 @@
   LT.setTheme = function (t) {
     root.dataset.theme = t;
     store.set("theme", t);
+    try {
+      localStorage.setItem("portfolio-theme", t);
+    } catch (e) {
+      /* storage blocked */
+    }
     themeCbs.forEach(function (cb) {
       cb(t);
     });
@@ -108,6 +114,13 @@
   LT.onTheme = function (cb) {
     themeCbs.push(cb);
   };
+  window.addEventListener("message", function (ev) {
+    if (ev.origin !== location.origin) return;
+    var msg = ev.data;
+    if (msg && msg.type === "portfolio-theme" && (msg.theme === "dark" || msg.theme === "light")) {
+      LT.setTheme(msg.theme);
+    }
+  });
   // Classic toggles data-theme itself; mirror that to listeners.
   new MutationObserver(function () {
     themeCbs.forEach(function (cb) {
@@ -126,16 +139,16 @@
     return;
   }
   var TYPE = {
-    role: ["Work", "#8b5cf6"],
-    education: ["Education", "#22d3ee"],
-    project: ["Project", "#2dd4bf"],
+    role: ["Work", "#f2a93b"],
+    education: ["Education", "#d9a05b"],
+    project: ["Project", "#8fae7e"],
     achievement: ["Achievement", "#f59e0b"],
-    story: ["Story", "#f472b6"],
-    "life-event": ["Turning point", "#94a3b8"],
-    talk: ["Talk", "#60a5fa"],
-    publication: ["Publication", "#60a5fa"],
-    volunteering: ["Volunteering", "#a3e635"],
-    vision: ["Vision", "#c4b5fd"],
+    story: ["Story", "#d9826c"],
+    "life-event": ["Turning point", "#a9aba2"],
+    talk: ["Talk", "#c9a86a"],
+    publication: ["Publication", "#c9a86a"],
+    volunteering: ["Volunteering", "#8fae7e"],
+    vision: ["Vision", "#ffc163"],
   };
   var ORDER = [
     "life-event",
@@ -515,10 +528,11 @@
     var dock = document.createElement("div");
     dock.className = "lt-dock";
     dock.innerHTML =
+      (LT.portfolioShell ? "" : '<a class="lt-btn lt-home" href="/">← Portfolio</a>') +
       '<button type="button" class="lt-btn lt-pick" aria-haspopup="true" aria-expanded="false"><span class="lt-pick-k">Design</span> ' +
       esc(cur.label) +
       ' <span aria-hidden="true">▾</span></button>' +
-      (LT.design === "classic"
+      (LT.design === "classic" || LT.portfolioShell
         ? ""
         : '<button type="button" class="lt-btn lt-theme" aria-label="Toggle light or dark theme">◐</button>') +
       '<div class="lt-menu" role="menu" hidden>' +

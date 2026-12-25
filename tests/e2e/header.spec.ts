@@ -40,7 +40,7 @@ test.describe("site header", () => {
     });
   }
 
-  for (const route of ["/", "/sessions"]) {
+  for (const route of ["/", "/connect", "/timeline"]) {
     for (const width of [1280, 1440, 1672]) {
       test(`nav does not overlap right-hand tools on ${route} at ${width}px`, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 });

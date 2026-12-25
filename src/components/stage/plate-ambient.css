@@ -1,0 +1,320 @@
+/*
+ * Compositor-only ambient motion across all 7 cinematic plates.
+ * Rules: transform + opacity only, ZERO filter: blur, ZERO backdrop-filter, ZERO JS loops.
+ * Active only inside `[data-live="true"]` ancestors and hidden in print designs.
+ */
+.plate-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: clip;
+}
+
+:root[data-design="blueprint"] .plate-ambient,
+:root[data-design="broadsheet"] .plate-ambient {
+  display: none;
+}
+
+.plate-lamp-group {
+  display: contents;
+}
+
+/* ── Lamps: warm glow that gently cycles on/off or softly breathes ───────────────────── */
+.plate-lamp {
+  position: absolute;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 214, 134, 0.56) 0%,
+    rgba(242, 169, 59, 0.24) 40%,
+    rgba(242, 169, 59, 0.06) 68%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+  opacity: 0.4;
+  transform: scale(0.95);
+}
+
+.plate-ambient--light .plate-lamp {
+  background: radial-gradient(
+    closest-side,
+    rgba(225, 132, 36, 0.34) 0%,
+    rgba(210, 122, 28, 0.14) 46%,
+    transparent 100%
+  );
+  mix-blend-mode: soft-light;
+  opacity: 0.5;
+}
+
+/* ── Shimmering water reflection aligned directly beneath each lit lamp ──────────────── */
+.plate-reflection {
+  position: absolute;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 198, 108, 0.38) 0%,
+    rgba(242, 169, 59, 0.14) 50%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+  opacity: 0.32;
+  transform: scaleX(0.94);
+}
+
+.plate-ambient--light .plate-reflection {
+  background: radial-gradient(
+    closest-side,
+    rgba(214, 124, 30, 0.22) 0%,
+    rgba(214, 124, 30, 0.08) 54%,
+    transparent 100%
+  );
+  mix-blend-mode: soft-light;
+  opacity: 0.4;
+}
+
+/* ── Waterfalls: narrow vertical streak strip moving seamlessly downward ─────────────── */
+.plate-fall {
+  position: absolute;
+  overflow: clip;
+  pointer-events: none;
+  -webkit-mask-image:
+    linear-gradient(180deg, transparent 0%, #000 18%, #000 80%, transparent 100%),
+    linear-gradient(90deg, transparent 0%, #000 24%, #000 76%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(180deg, transparent 0%, #000 18%, #000 80%, transparent 100%),
+    linear-gradient(90deg, transparent 0%, #000 24%, #000 76%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.plate-fall__stream {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 200%;
+  opacity: 0.3;
+  background-image:
+    repeating-linear-gradient(
+      180deg,
+      rgba(220, 236, 240, 0) 0%,
+      rgba(220, 236, 240, 0.45) 10%,
+      rgba(220, 236, 240, 0.06) 22%,
+      rgba(255, 246, 224, 0.34) 34%,
+      rgba(220, 236, 240, 0) 50%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.22) 24%,
+      transparent 44%,
+      rgba(225, 240, 245, 0.24) 68%,
+      transparent 92%
+    );
+  background-size:
+    100% 50%,
+    100% 100%;
+  mix-blend-mode: screen;
+  transform: translate3d(0, -50%, 0);
+}
+
+.plate-ambient--light .plate-fall__stream {
+  opacity: 0.36;
+  background-image: repeating-linear-gradient(
+    180deg,
+    rgba(255, 253, 248, 0) 0%,
+    rgba(255, 253, 248, 0.72) 12%,
+    rgba(255, 253, 248, 0.14) 24%,
+    rgba(244, 248, 250, 0.56) 38%,
+    rgba(255, 253, 248, 0) 50%
+  );
+  mix-blend-mode: normal;
+}
+
+.plate-fall__mist {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 28%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(226, 235, 236, 0.26) 0%,
+    rgba(226, 235, 236, 0.08) 55%,
+    transparent 100%
+  );
+  opacity: 0.28;
+}
+
+.plate-ambient--light .plate-fall__mist {
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 252, 244, 0.42) 0%,
+    rgba(255, 252, 244, 0.14) 55%,
+    transparent 100%
+  );
+}
+
+/* ── Water ripples: delicate concentric rings gently expanding and fading ────────────── */
+.plate-ripple {
+  position: absolute;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 1px solid rgba(242, 198, 122, 0.28);
+  opacity: 0;
+  transform: scale(0.84);
+}
+
+.plate-ambient--light .plate-ripple {
+  border-color: rgba(154, 74, 6, 0.2);
+}
+
+/* ── Activate animations ONLY while the parent stage/chapter is visible on screen ────── */
+[data-live="true"] .plate-lamp--cycle {
+  animation-name: plate-lamp-cycle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+[data-live="true"] .plate-lamp--breathe {
+  animation-name: plate-lamp-breathe;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+[data-live="true"] .plate-reflection {
+  animation-name: plate-reflection-shimmer;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+[data-live="true"] .plate-fall__stream {
+  animation-name: plate-fall-flow;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+[data-live="true"] .plate-fall__mist {
+  animation-name: plate-mist-pulse;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+[data-live="true"] .plate-ripple {
+  animation-name: plate-ripple-expand;
+  animation-timing-function: ease-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes plate-lamp-cycle {
+  0%,
+  100% {
+    opacity: 0.1;
+    transform: scale(0.84);
+  }
+  18% {
+    opacity: 0.88;
+    transform: scale(1.06);
+  }
+  32% {
+    opacity: 0.72;
+    transform: scale(1.01);
+  }
+  48% {
+    opacity: 0.96;
+    transform: scale(1.08);
+  }
+  72% {
+    opacity: 0.18;
+    transform: scale(0.88);
+  }
+  84% {
+    opacity: 0.08;
+    transform: scale(0.82);
+  }
+}
+
+@keyframes plate-lamp-breathe {
+  0%,
+  100% {
+    opacity: 0.34;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes plate-reflection-shimmer {
+  0%,
+  100% {
+    opacity: 0.1;
+    transform: scaleX(0.88);
+  }
+  28% {
+    opacity: 0.65;
+    transform: scaleX(1.08);
+  }
+  52% {
+    opacity: 0.42;
+    transform: scaleX(0.96);
+  }
+  76% {
+    opacity: 0.14;
+    transform: scaleX(0.9);
+  }
+}
+
+@keyframes plate-fall-flow {
+  from {
+    transform: translate3d(0, -50%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes plate-mist-pulse {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: translate3d(0, 4%, 0) scale(0.94);
+  }
+  50% {
+    opacity: 0.56;
+    transform: translate3d(0, -8%, 0) scale(1.08);
+  }
+}
+
+@keyframes plate-ripple-expand {
+  0% {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  30% {
+    opacity: 0.42;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plate-ambient,
+  .plate-lamp,
+  .plate-reflection,
+  .plate-fall__stream,
+  .plate-fall__mist,
+  .plate-ripple {
+    animation: none !important;
+  }
+  .plate-fall__stream,
+  .plate-ripple {
+    opacity: 0;
+  }
+}
