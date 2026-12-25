@@ -1,0 +1,274 @@
+{
+  "meta": {
+    "issue": "https://github.com/amsborse/amsborse.github.io/issues/20",
+    "phase": "Phase 2 — Future Article Idea Backlog (Ideas Only)",
+    "policy": "Do NOT draft, generate, or publish articles from this backlog without explicit owner approval. Intended to become GitHub issues tagged with `idea`.",
+    "deduplicatedAgainst": {
+      "publishedMediumEssays": 68,
+      "publishedHandWrittenEssays": 5,
+      "checkedUnpublishedMediumDrafts": 82,
+      "excludedDraftTopicsAlreadyInMedium": [
+        "Thinking About Thinking — The Inner Experiment 02",
+        "A Note to Myself — Trust",
+        "Knowledge vs Wisdom (3 drafts)",
+        "Belief vs Faith (2 drafts)",
+        "Perspective vs Perception",
+        "The Cardinal Virtues",
+        "Science & Spirituality",
+        "Why Systems Work Where Habits Fail",
+        "Reputation — The Exhausting Job of Being Someone You're Not",
+        "Alchemy of the Mind 5 — Maturity"
+      ]
+    }
+  },
+  "ideas": [
+    {
+      "id": "idea-yoga-sutras-1-2-citta-vritti",
+      "workingTitle": "Yoga Sutras 1.2: Why Stillness Isn't Stopping Thought (Citta Vṛtti Nirodhaḥ)",
+      "githubIssueTitle": "[Idea] Yoga Sutras 1.2: Citta Vṛtti Nirodhaḥ and the quieted mind",
+      "status": "idea",
+      "labels": ["idea"],
+      "audienceQuestion": "What does 'yoga citta vṛtti nirodhaḥ' actually mean if stopping thoughts feels impossible?",
+      "searchIntent": "informational-conceptual",
+      "evidence": "The existing `The Yoga Sutras` series ends abruptly at Sutra 1.1 (`the-yoga-sutras-1-1-atha-yoga-anusasanam`, 68.8% Medium read ratio) after promising a sutra-by-sutra reading. Sutra 1.2 is the single most searched verse in the entire text.",
+      "relatedExistingEssays": [
+        "the-yoga-sutras-of-patanjali-the-ancient-science-of-the-modern-mind",
+        "the-yoga-sutras-1-1-atha-yoga-anusasanam",
+        "what-yogis-knew-about-emotions-that-neuroscience-is-just-catching-up-to"
+      ],
+      "deduplicationCheck": "No published essay or unpublished Medium draft covers Sutra 1.2 (`citta vṛtti nirodhaḥ`). Directly continues the existing 2-part Yoga Sutras series without repeating 1.1.",
+      "uniqueThesis": "Nirodhaḥ is commonly misread as force-quitting thoughts; in Patanjali's frame (paired with 1.3 and 1.12), it describes stepping out of automatic identification with mental ripples so perception clears.",
+      "sourceSuggestions": [
+        "Patanjali's Yoga Sutras 1.2–1.4 and 1.12 (compare Edwin Bryant and Barbara Stoler Miller translations)",
+        "Vyāsa's Yoga Bhāṣya commentary on 1.2 (distinguishing nirodha from suppression)",
+        "Contemporary cognitive defusion literature (Acceptance and Commitment Therapy) as a careful modern parallel—not equivalence"
+      ],
+      "outline": [
+        "Recap Sutra 1.1 (readiness) and why readers freeze at 1.2",
+        "Word-by-word unpacking: citta, vṛtti, nirodhaḥ (with Devanagari/IAST)",
+        "Why forced thought-suppression backfires (rebound loops vs witnessing)",
+        "Linking 1.2 directly to 1.3 (tadā draṣṭuḥ svarūpe 'vasthānam)",
+        "One grounded daily observation experiment (no hype, no promises)"
+      ],
+      "estimatedEffort": "M (4–6 hours)",
+      "priority": "P1"
+    },
+    {
+      "id": "idea-stoic-detachment-vs-gita-nishkama-karma",
+      "workingTitle": "Stoic Control vs. Nishkama Karma: Where Marcus Aurelius and the Bhagavad Gita Converge — and Differ",
+      "githubIssueTitle": "[Idea] Cross-tradition essay: Stoic control vs. Nishkama Karma (Gita)",
+      "status": "idea",
+      "labels": ["idea"],
+      "audienceQuestion": "Are Stoicism's dichotomy of control and the Bhagavad Gita's Karma Yoga saying the same thing?",
+      "searchIntent": "informational-comparative",
+      "evidence": "The corpus already has strong separate essays on Stoicism (53.8% read ratio, translated into Marathi) and Karma (`beyond-fate-understanding-karma-as-possibility`), yet zero essays explicitly bridge classical Greek/Roman and Indic philosophy—a core thematic opportunity highlighted in Issue #20.",
+      "relatedExistingEssays": [
+        "stoicism-the-emperors-mirror-meditation-by-marcus-aurelius",
+        "beyond-fate-understanding-karma-as-possibility",
+        "from-noise-to-knowing-the-science-of-right-action"
+      ],
+      "deduplicationCheck": "Checked all 68 published essays and 82 unpublished Medium drafts: no comparative Stoicism–Gita essay exists. Complements Pilot #2 and Pilot #3 with strong mutual internal links.",
+      "uniqueThesis": "Both traditions reject clinging to outcomes while insisting on engaged action—yet Stoicism grounds action in rational nature and civic duty, while the Gītā grounds action in devotion, self-knowledge (ātman), and dissolving ego-agency.",
+      "sourceSuggestions": [
+        "Bhagavad Gītā 2.47, 3.19, 4.18 (verify against Winthrop Sargeant or Laurie Patton translation)",
+        "Epictetus, Enchiridion 1 & 5 (clearer dichotomy of control formulation than Marcus alone)",
+        "Marcus Aurelius, Meditations 4.3, 5.20, 9.40"
+      ],
+      "outline": [
+        "Why modern summaries flatten both traditions into 'stop caring'",
+        "Shared diagnosis: outcome-attachment as the root of restlessness",
+        "Three genuine differences: metaphysics, emotional stance, and source of duty",
+        "Where comparing them honestly prevents misusing either one as escapism",
+        "Practical question for ordinary decisions under uncertainty"
+      ],
+      "estimatedEffort": "L (6–10 hours)",
+      "priority": "P1"
+    },
+    {
+      "id": "idea-forgiveness-vs-boundaries-after-betrayal",
+      "workingTitle": "Forgiveness Without Returning: Why Letting Go Doesn't Mean Reopening the Door",
+      "githubIssueTitle": "[Idea] Forgiveness vs. reconciliation and boundaries",
+      "status": "idea",
+      "labels": ["idea"],
+      "audienceQuestion": "Can you forgive someone—and still decide never to let them back into the same role in your life?",
+      "searchIntent": "informational-emotional-clarity",
+      "evidence": "The #1 breakout essay on Medium (`self-respect-knowing-when-to-step-away-from-a-conversation`, 1,626 views, 250 presentations, 6.504 Views/Presentations ratio in `scripts/Medium_Stats_With_Scoring.csv` — ratio >1.0 because views also arrive outside presentations) proves readers respond strongly to social friction, boundaries, and internal peace. No existing essay addresses forgiveness or resentment directly.",
+      "relatedExistingEssays": [
+        "self-respect-knowing-when-to-step-away-from-a-conversation",
+        "youre-exhausted-because-you-keep-explaining-yourself",
+        "when-growth-makes-you-harder-to-relate-to"
+      ],
+      "deduplicationCheck": "Searched all 68 published essays and 82 unpublished drafts for `forgiv*`, `resent*`, `betray*`, and `reconcil*` — zero dedicated essays or drafts exist.",
+      "uniqueThesis": "People confuse forgiveness (releasing the internal loop of resentment) with reconciliation (rebuilding trust based on changed behavior); conflating them forces people either to stay bitter or to betray their own boundaries.",
+      "sourceSuggestions": [
+        "Everett Worthington / Robert Enright definitions of forgiveness vs. condoning (psychology)",
+        "Cross-tradition note: Stoic anger commentary (Seneca, De Ira) alongside Dhammapada 1.3–5 (holding onto hatred) with careful non-dogmatic framing",
+        "Hannah Arendt, The Human Condition (forgiveness as freeing action from irreversibility, brief reference)"
+      ],
+      "outline": [
+        "The quiet trap: thinking forgiveness means pretending it didn't hurt",
+        "Three separate acts: releasing resentment, setting access, rebuilding trust",
+        "How holding resentment keeps you in the room you already left",
+        "How premature reconciliation restarts the cycle",
+        "Note to self: letting peace coexist with distance"
+      ],
+      "estimatedEffort": "M (4–6 hours)",
+      "priority": "P1"
+    },
+    {
+      "id": "idea-silence-solitude-vs-loneliness",
+      "workingTitle": "Why Being Alone Stops Feeling Lonely Only After the Noise Settles",
+      "githubIssueTitle": "[Idea] Solitude vs. loneliness: sitting with silence without escape",
+      "status": "idea",
+      "labels": ["idea"],
+      "audienceQuestion": "What is the difference between loneliness and solitude, and why does silence feel uncomfortable at first?",
+      "searchIntent": "informational-reflective",
+      "evidence": "Multiple essays circle modern restlessness and internal noise (`a-deep-dive-into-the-quiet-unhappiness-most-people-carry`, 66.7% read ratio; `the-quiet-weight-you-learn-to-carry-without-realizing-it`, 70.8% read ratio), yet solitude/silence itself has no standalone essay.",
+      "relatedExistingEssays": [
+        "a-deep-dive-into-the-quiet-unhappiness-most-people-carry",
+        "the-quiet-weight-you-learn-to-carry-without-realizing-it",
+        "when-growth-makes-you-harder-to-relate-to"
+      ],
+      "deduplicationCheck": "Excluded overlap with `draft_External-Stimulation--Attachment-and-Boredom` (focuses on boredom/stimulation) and `when-growth-makes-you-harder-to-relate-to` (social drift after growth). This piece specifically examines solitude vs. loneliness and discomfort in stillness.",
+      "uniqueThesis": "Early silence feels like loneliness because removing external noise reveals unprocessed backlog—not because aloneness is empty; once that backlog settles, solitude becomes restorative rather than isolating.",
+      "sourceSuggestions": [
+        "Blaise Pascal, Pensées (fragment on humanity's inability to sit quietly alone in a room)",
+        "Anthony Storr, Solitude: A Return to the Self",
+        "Rainer Maria Rilke, Letters to a Young Poet (on solitude and inner patience)"
+      ],
+      "outline": [
+        "The first twenty minutes of silence aren't peaceful—they're loud",
+        "Loneliness (absence of felt resonance) vs. solitude (chosen presence)",
+        "Why busyness and scrolling disguise avoidance as connection",
+        "What changes when you stop filling the quiet immediately",
+        "Closing reflection on carrying solitude back into relationships"
+      ],
+      "estimatedEffort": "M (3–5 hours)",
+      "priority": "P2"
+    },
+    {
+      "id": "idea-effortless-action-wu-wei-vs-karma-yoga",
+      "workingTitle": "Wu Wei and Karma Yoga: Two Ancient Answers to Forcing Life",
+      "githubIssueTitle": "[Idea] Cross-tradition essay: Wu Wei (Tao Te Ching) and Karma Yoga",
+      "status": "idea",
+      "labels": ["idea"],
+      "audienceQuestion": "What does 'wu wei' (effortless action) really mean—and is it different from passivity or Karma Yoga?",
+      "searchIntent": "informational-comparative",
+      "evidence": "`what-if-life-isnt-meant-to-be-managed` and `surrendering-to-the-universe-...` (874 presentations, 216 views) show strong reader interest in non-forcing/surrender. Introducing Daoist philosophy broadens the site's cross-faith/comparative depth with primary-text rigor.",
+      "relatedExistingEssays": [
+        "what-if-life-isnt-meant-to-be-managed",
+        "surrendering-to-the-universe-why-trusting-the-universe-is-the-ultimate-hack-for-peace",
+        "beyond-fate-understanding-karma-as-possibility"
+      ],
+      "deduplicationCheck": "Zero existing essays or Medium drafts reference Taoism, Laozi, Zhuangzi, or wu wei. Distinct from `surrendering-to-the-universe` (which does not engage classical Daoist texts).",
+      "uniqueThesis": "Wu wei is not doing nothing—it is acting without friction against the grain of reality; paired alongside Karma Yoga, it illuminates the difference between aligning with nature (Daoist) and acting without ego-claim to results (Indic).",
+      "sourceSuggestions": [
+        "Tao Te Ching chapters 2, 16, 48, 63 (compare Ursula K. Le Guin or Stephen Mitchell vs. Roger Ames & David Hall for fidelity)",
+        "Zhuangzi, 'Cook Ding' butcher parable (inner chapters, ch. 3)",
+        "Bhagavad Gītā 3.27–30 & 4.18 (avoiding false equivalence between Dao and Brahman)"
+      ],
+      "outline": [
+        "Why 'do nothing' is a caricature of wu wei",
+        "Cook Ding's blade: precision that stops fighting resistance",
+        "Karma Yoga's angle: freeing the doer from the fruit",
+        "Honest contrast: cosmological harmony vs. inner witness and duty",
+        "A quiet diagnostic: noticing when effort has turned into forcing"
+      ],
+      "estimatedEffort": "L (6–8 hours)",
+      "priority": "P2"
+    },
+    {
+      "id": "idea-grief-and-impermanence-across-traditions",
+      "workingTitle": "Living With Loss Without Turning It Into a Lesson Too Soon",
+      "githubIssueTitle": "[Idea] Grief, impermanence, and resisting premature meaning-making",
+      "status": "idea",
+      "labels": ["idea"],
+      "audienceQuestion": "Why does trying to 'find the lesson' in grief or loss sometimes make it feel heavier?",
+      "searchIntent": "informational-reflective",
+      "evidence": "The corpus emphasizes reframing difficulty (`life-01-difficult-situations-arent-a-test-from-god...`, `this-one-shift-changed-how-i-see-every-problem...`), leaving an emotional gap around losses that resist quick reframing—a deeply human question with enduring search relevance.",
+      "relatedExistingEssays": [
+        "life-01-difficult-situations-arent-a-test-from-god-theyre-a-mirror-of-your-dreams",
+        "acceptance-the-first-operation-in-human-decision-systems",
+        "the-temple-of-unfinished-lessons"
+      ],
+      "deduplicationCheck": "No published essay or unpublished draft focuses on grief, bereavement, or premature reframing. Directly balances the corpus's reframing-heavy catalog with needed nuance.",
+      "uniqueThesis": "Not every loss arrives as a tidy self-improvement curriculum; honoring grief as grief first (impermanence without spin) opens space for meaning later without spiritual bypassing.",
+      "sourceSuggestions": [
+        "Kisa Gotami and the mustard seed parable (Buddhist tradition, Therīgāthā commentary — attribute carefully as traditional story)",
+        "C.S. Lewis, A Grief Observed (Christian reflection resisting clichés)",
+        "Seneca, Letter 63 (on grief — acknowledging both Stoic restraint and human tenderness)"
+      ],
+      "outline": [
+        "The reflex to fix pain with wisdom quotes too early",
+        "What spiritual bypassing looks like in polite language",
+        "Three quiet mirrors on loss: Buddhist impermanence, Christian honesty, Stoic remembrance",
+        "Letting meaning arrive late instead of demanding it on day one",
+        "Staying present with someone who doesn't need an answer"
+      ],
+      "estimatedEffort": "M (5–7 hours)",
+      "priority": "P2"
+    },
+    {
+      "id": "idea-attention-as-devotion-prayer-meditation",
+      "workingTitle": "Attention as Devotion: What Prayer, Meditation, and Deep Craft Share",
+      "githubIssueTitle": "[Idea] Attention as devotion across contemplative traditions and craft",
+      "status": "idea",
+      "labels": ["idea"],
+      "audienceQuestion": "What do contemplative prayer, mindfulness meditation, and deep creative focus actually have in common?",
+      "searchIntent": "informational-comparative",
+      "evidence": "Connects Akshay's dual identity (engineer/builder + contemplative writer) and complements `how-to-grow-smarter-when-intelligence-is-everywhere` and `the-same-tool-can-build-a-rocket-or-waste-a-lifetime-...` without duplicating either.",
+      "relatedExistingEssays": [
+        "how-to-grow-smarter-when-intelligence-is-everywhere",
+        "the-same-tool-can-build-a-rocket-or-waste-a-lifetime-the-difference-is-the-hand-that-holds-it",
+        "the-yoga-sutras-1-1-atha-yoga-anusasanam"
+      ],
+      "deduplicationCheck": "Excluded overlap with `draft_Flow` (focuses on flow state) and `how-to-grow-smarter-when-intelligence-is-everywhere` (AI-era thinking). This essay specifically examines undivided attention across traditions (Simone Weil, dhāraṇā/dhyāna, khushūʿ/presence).",
+      "uniqueThesis": "Before attention became an economy to monetize, traditions across faiths treated unmixed attention as the rarest form of generosity—something recognizable both in quiet contemplation and in careful engineering or writing.",
+      "sourceSuggestions": [
+        "Simone Weil, Gravity and Grace & 'Reflections on the Right Use of School Studies'",
+        "Patanjali's Yoga Sutras 3.1–3.2 (dhāraṇā and dhyāna)",
+        "Al-Ghazali's reflections on presence of heart (ḥuḍūr al-qalb) in prayer — verify primary translation before quoting"
+      ],
+      "outline": [
+        "From 'time management' to 'attention quality'",
+        "Simone Weil's claim that unmixed attention is the core of prayer",
+        "Cross-tradition notes: dhāraṇā, presence of heart, and contemplative listening",
+        "Respecting differences: theistic devotion vs. non-theistic awareness vs. craft",
+        "Protecting one small stretch of undivided attention each day"
+      ],
+      "estimatedEffort": "L (6–8 hours)",
+      "priority": "P2"
+    },
+    {
+      "id": "idea-living-with-uncertainty-without-fake-certainty",
+      "workingTitle": "Why We Borrow Certainty When We're Really Afraid of Not Knowing",
+      "githubIssueTitle": "[Idea] Epistemic humility: borrowed certainty vs. living with not knowing",
+      "status": "idea",
+      "labels": ["idea"],
+      "audienceQuestion": "Why do intelligent people cling to rigid opinions when life is obviously uncertain?",
+      "searchIntent": "informational-psychological",
+      "evidence": "Directly extends the latest essay (`the-most-dangerous-mistakes-happen-when-you-think-youre-right`, 2026-03-09) and `inference-vs-belief-...` (12 min, 78 views, 149 presentations, 0.523 Views/Presentations ratio / 52.3%) by tackling emotional comfort in certainty rather than just cognitive error.",
+      "relatedExistingEssays": [
+        "the-most-dangerous-mistakes-happen-when-you-think-youre-right",
+        "inference-vs-belief-the-fine-line-between-knowing-and-assuming",
+        "alchemy-of-the-mind-1-the-i-know-trap-aka-confirmation-bias"
+      ],
+      "deduplicationCheck": "Distinct from `alchemy-of-the-mind-1` (confirmation bias mechanics), `inference-vs-belief` (epistemology of inference), and `draft_Belief-vs-Faith` (belief vs. faith). Focuses specifically on emotional comfort and staying calm inside unresolved ambiguity.",
+      "uniqueThesis": "Rigid certainty rarely comes from having more evidence; it arrives as an emotional sedative to silence the discomfort of saying 'I don't know yet.'",
+      "sourceSuggestions": [
+        "John Keats's concept of 'Negative Capability' (letter of December 21, 1817)",
+        "Jain philosophy of Anekāntavāda (many-sidedness) as a careful epistemological bridge",
+        "Socratic humility (Plato's Apology 21d — knowing that one does not know)"
+      ],
+      "outline": [
+        "How fast an open question turns into a defensible camp",
+        "Certainty as comfort vs. clarity as earned observation",
+        "Socrates, Keats, and Anekāntavāda: three ways to hold ambiguity without collapsing",
+        "Where genuine conviction still belongs (humility is not indecisiveness)",
+        "Three small sentences that make room for truth again"
+      ],
+      "estimatedEffort": "M (4–6 hours)",
+      "priority": "P3"
+    }
+  ]
+}
